@@ -23,7 +23,9 @@ type API interface {
 	   Create project member relationship, the member can be one of the user_member and group_member,  The user_member need to specify user_id or username. If the user already exist in harbor DB, specify the user_id,  If does not exist in harbor DB, it will SearchAndOnBoard the user. The group_member need to specify id or ldap_group_dn. If the group already exist in harbor DB. specify the user group's id,  If does not exist, it will SearchAndOnBoard the group. */
 	CreateProjectMember(ctx context.Context, params *CreateProjectMemberParams) (*CreateProjectMemberCreated, error)
 	/*
-	   DeleteProjectMember deletes project member*/
+	   DeleteProjectMember deletes project member
+
+	   Remove the specified project member from the project.*/
 	DeleteProjectMember(ctx context.Context, params *DeleteProjectMemberParams) (*DeleteProjectMemberOK, error)
 	/*
 	   GetProjectMember gets the project member information
@@ -89,6 +91,8 @@ func (a *Client) CreateProjectMember(ctx context.Context, params *CreateProjectM
 
 /*
 DeleteProjectMember deletes project member
+
+Remove the specified project member from the project.
 */
 func (a *Client) DeleteProjectMember(ctx context.Context, params *DeleteProjectMemberParams) (*DeleteProjectMemberOK, error) {
 

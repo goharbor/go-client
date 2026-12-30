@@ -128,7 +128,7 @@ func NewSetUserSysAdminUnauthorized() *SetUserSysAdminUnauthorized {
 /*
 SetUserSysAdminUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type SetUserSysAdminUnauthorized struct {
 
@@ -203,7 +203,7 @@ func NewSetUserSysAdminForbidden() *SetUserSysAdminForbidden {
 /*
 SetUserSysAdminForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type SetUserSysAdminForbidden struct {
 
@@ -278,7 +278,7 @@ func NewSetUserSysAdminNotFound() *SetUserSysAdminNotFound {
 /*
 SetUserSysAdminNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type SetUserSysAdminNotFound struct {
 
@@ -353,9 +353,15 @@ func NewSetUserSysAdminInternalServerError() *SetUserSysAdminInternalServerError
 /*
 SetUserSysAdminInternalServerError describes a response with status code 500, with default header values.
 
-Unexpected internal errors.
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type SetUserSysAdminInternalServerError struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this set user sys admin internal server error response has a 2xx status code
@@ -384,14 +390,32 @@ func (o *SetUserSysAdminInternalServerError) IsCode(code int) bool {
 }
 
 func (o *SetUserSysAdminInternalServerError) Error() string {
-	return fmt.Sprintf("[PUT /users/{user_id}/sysadmin][%d] setUserSysAdminInternalServerError ", 500)
+	return fmt.Sprintf("[PUT /users/{user_id}/sysadmin][%d] setUserSysAdminInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *SetUserSysAdminInternalServerError) String() string {
-	return fmt.Sprintf("[PUT /users/{user_id}/sysadmin][%d] setUserSysAdminInternalServerError ", 500)
+	return fmt.Sprintf("[PUT /users/{user_id}/sysadmin][%d] setUserSysAdminInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *SetUserSysAdminInternalServerError) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *SetUserSysAdminInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }

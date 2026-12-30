@@ -145,7 +145,7 @@ func NewCreateRegistryBadRequest() *CreateRegistryBadRequest {
 /*
 CreateRegistryBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateRegistryBadRequest struct {
 
@@ -220,7 +220,7 @@ func NewCreateRegistryUnauthorized() *CreateRegistryUnauthorized {
 /*
 CreateRegistryUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateRegistryUnauthorized struct {
 
@@ -295,7 +295,7 @@ func NewCreateRegistryForbidden() *CreateRegistryForbidden {
 /*
 CreateRegistryForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CreateRegistryForbidden struct {
 
@@ -370,7 +370,7 @@ func NewCreateRegistryConflict() *CreateRegistryConflict {
 /*
 CreateRegistryConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type CreateRegistryConflict struct {
 
@@ -445,7 +445,7 @@ func NewCreateRegistryInternalServerError() *CreateRegistryInternalServerError {
 /*
 CreateRegistryInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateRegistryInternalServerError struct {
 

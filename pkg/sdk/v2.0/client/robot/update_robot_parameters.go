@@ -79,6 +79,8 @@ type UpdateRobotParams struct {
 	/* RobotID.
 
 	   Robot ID
+
+	   Format: int64
 	*/
 	RobotID int64
 

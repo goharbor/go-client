@@ -47,6 +47,12 @@ func (o *DeleteProjectMemberReader) ReadResponse(response runtime.ClientResponse
 			return nil, err
 		}
 		return nil, result
+	case 404:
+		result := NewDeleteProjectMemberNotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewDeleteProjectMemberInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -128,7 +134,7 @@ func NewDeleteProjectMemberBadRequest() *DeleteProjectMemberBadRequest {
 /*
 DeleteProjectMemberBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type DeleteProjectMemberBadRequest struct {
 
@@ -203,7 +209,7 @@ func NewDeleteProjectMemberUnauthorized() *DeleteProjectMemberUnauthorized {
 /*
 DeleteProjectMemberUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteProjectMemberUnauthorized struct {
 
@@ -278,7 +284,7 @@ func NewDeleteProjectMemberForbidden() *DeleteProjectMemberForbidden {
 /*
 DeleteProjectMemberForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteProjectMemberForbidden struct {
 
@@ -345,6 +351,81 @@ func (o *DeleteProjectMemberForbidden) readResponse(response runtime.ClientRespo
 	return nil
 }
 
+// NewDeleteProjectMemberNotFound creates a DeleteProjectMemberNotFound with default headers values
+func NewDeleteProjectMemberNotFound() *DeleteProjectMemberNotFound {
+	return &DeleteProjectMemberNotFound{}
+}
+
+/*
+DeleteProjectMemberNotFound describes a response with status code 404, with default header values.
+
+Not found. The requested resource does not exist.
+*/
+type DeleteProjectMemberNotFound struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this delete project member not found response has a 2xx status code
+func (o *DeleteProjectMemberNotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this delete project member not found response has a 3xx status code
+func (o *DeleteProjectMemberNotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this delete project member not found response has a 4xx status code
+func (o *DeleteProjectMemberNotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this delete project member not found response has a 5xx status code
+func (o *DeleteProjectMemberNotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this delete project member not found response a status code equal to that given
+func (o *DeleteProjectMemberNotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+func (o *DeleteProjectMemberNotFound) Error() string {
+	return fmt.Sprintf("[DELETE /projects/{project_name_or_id}/members/{mid}][%d] deleteProjectMemberNotFound  %+v", 404, o.Payload)
+}
+
+func (o *DeleteProjectMemberNotFound) String() string {
+	return fmt.Sprintf("[DELETE /projects/{project_name_or_id}/members/{mid}][%d] deleteProjectMemberNotFound  %+v", 404, o.Payload)
+}
+
+func (o *DeleteProjectMemberNotFound) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *DeleteProjectMemberNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewDeleteProjectMemberInternalServerError creates a DeleteProjectMemberInternalServerError with default headers values
 func NewDeleteProjectMemberInternalServerError() *DeleteProjectMemberInternalServerError {
 	return &DeleteProjectMemberInternalServerError{}
@@ -353,7 +434,7 @@ func NewDeleteProjectMemberInternalServerError() *DeleteProjectMemberInternalSer
 /*
 DeleteProjectMemberInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteProjectMemberInternalServerError struct {
 

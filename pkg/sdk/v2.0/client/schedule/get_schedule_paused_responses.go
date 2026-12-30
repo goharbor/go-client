@@ -29,6 +29,12 @@ func (o *GetSchedulePausedReader) ReadResponse(response runtime.ClientResponse, 
 			return nil, err
 		}
 		return result, nil
+	case 400:
+		result := NewGetSchedulePausedBadRequest()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 401:
 		result := NewGetSchedulePausedUnauthorized()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -121,6 +127,81 @@ func (o *GetSchedulePausedOK) readResponse(response runtime.ClientResponse, cons
 	return nil
 }
 
+// NewGetSchedulePausedBadRequest creates a GetSchedulePausedBadRequest with default headers values
+func NewGetSchedulePausedBadRequest() *GetSchedulePausedBadRequest {
+	return &GetSchedulePausedBadRequest{}
+}
+
+/*
+GetSchedulePausedBadRequest describes a response with status code 400, with default header values.
+
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
+*/
+type GetSchedulePausedBadRequest struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this get schedule paused bad request response has a 2xx status code
+func (o *GetSchedulePausedBadRequest) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get schedule paused bad request response has a 3xx status code
+func (o *GetSchedulePausedBadRequest) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get schedule paused bad request response has a 4xx status code
+func (o *GetSchedulePausedBadRequest) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get schedule paused bad request response has a 5xx status code
+func (o *GetSchedulePausedBadRequest) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get schedule paused bad request response a status code equal to that given
+func (o *GetSchedulePausedBadRequest) IsCode(code int) bool {
+	return code == 400
+}
+
+func (o *GetSchedulePausedBadRequest) Error() string {
+	return fmt.Sprintf("[GET /schedules/{job_type}/paused][%d] getSchedulePausedBadRequest  %+v", 400, o.Payload)
+}
+
+func (o *GetSchedulePausedBadRequest) String() string {
+	return fmt.Sprintf("[GET /schedules/{job_type}/paused][%d] getSchedulePausedBadRequest  %+v", 400, o.Payload)
+}
+
+func (o *GetSchedulePausedBadRequest) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *GetSchedulePausedBadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewGetSchedulePausedUnauthorized creates a GetSchedulePausedUnauthorized with default headers values
 func NewGetSchedulePausedUnauthorized() *GetSchedulePausedUnauthorized {
 	return &GetSchedulePausedUnauthorized{}
@@ -129,7 +210,7 @@ func NewGetSchedulePausedUnauthorized() *GetSchedulePausedUnauthorized {
 /*
 GetSchedulePausedUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetSchedulePausedUnauthorized struct {
 
@@ -204,7 +285,7 @@ func NewGetSchedulePausedForbidden() *GetSchedulePausedForbidden {
 /*
 GetSchedulePausedForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetSchedulePausedForbidden struct {
 
@@ -279,7 +360,7 @@ func NewGetSchedulePausedNotFound() *GetSchedulePausedNotFound {
 /*
 GetSchedulePausedNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetSchedulePausedNotFound struct {
 
@@ -354,7 +435,7 @@ func NewGetSchedulePausedInternalServerError() *GetSchedulePausedInternalServerE
 /*
 GetSchedulePausedInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetSchedulePausedInternalServerError struct {
 

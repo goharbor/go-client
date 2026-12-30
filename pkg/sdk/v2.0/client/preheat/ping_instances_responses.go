@@ -128,7 +128,7 @@ func NewPingInstancesBadRequest() *PingInstancesBadRequest {
 /*
 PingInstancesBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type PingInstancesBadRequest struct {
 
@@ -203,7 +203,7 @@ func NewPingInstancesUnauthorized() *PingInstancesUnauthorized {
 /*
 PingInstancesUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type PingInstancesUnauthorized struct {
 
@@ -329,7 +329,7 @@ func NewPingInstancesInternalServerError() *PingInstancesInternalServerError {
 /*
 PingInstancesInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type PingInstancesInternalServerError struct {
 

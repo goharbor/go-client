@@ -47,6 +47,12 @@ func (o *UpdateImmuRuleReader) ReadResponse(response runtime.ClientResponse, con
 			return nil, err
 		}
 		return nil, result
+	case 404:
+		result := NewUpdateImmuRuleNotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewUpdateImmuRuleInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -128,7 +134,7 @@ func NewUpdateImmuRuleBadRequest() *UpdateImmuRuleBadRequest {
 /*
 UpdateImmuRuleBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type UpdateImmuRuleBadRequest struct {
 
@@ -203,7 +209,7 @@ func NewUpdateImmuRuleUnauthorized() *UpdateImmuRuleUnauthorized {
 /*
 UpdateImmuRuleUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type UpdateImmuRuleUnauthorized struct {
 
@@ -278,7 +284,7 @@ func NewUpdateImmuRuleForbidden() *UpdateImmuRuleForbidden {
 /*
 UpdateImmuRuleForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type UpdateImmuRuleForbidden struct {
 
@@ -345,6 +351,81 @@ func (o *UpdateImmuRuleForbidden) readResponse(response runtime.ClientResponse, 
 	return nil
 }
 
+// NewUpdateImmuRuleNotFound creates a UpdateImmuRuleNotFound with default headers values
+func NewUpdateImmuRuleNotFound() *UpdateImmuRuleNotFound {
+	return &UpdateImmuRuleNotFound{}
+}
+
+/*
+UpdateImmuRuleNotFound describes a response with status code 404, with default header values.
+
+Not found. The requested resource does not exist.
+*/
+type UpdateImmuRuleNotFound struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this update immu rule not found response has a 2xx status code
+func (o *UpdateImmuRuleNotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this update immu rule not found response has a 3xx status code
+func (o *UpdateImmuRuleNotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this update immu rule not found response has a 4xx status code
+func (o *UpdateImmuRuleNotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this update immu rule not found response has a 5xx status code
+func (o *UpdateImmuRuleNotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this update immu rule not found response a status code equal to that given
+func (o *UpdateImmuRuleNotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+func (o *UpdateImmuRuleNotFound) Error() string {
+	return fmt.Sprintf("[PUT /projects/{project_name_or_id}/immutabletagrules/{immutable_rule_id}][%d] updateImmuRuleNotFound  %+v", 404, o.Payload)
+}
+
+func (o *UpdateImmuRuleNotFound) String() string {
+	return fmt.Sprintf("[PUT /projects/{project_name_or_id}/immutabletagrules/{immutable_rule_id}][%d] updateImmuRuleNotFound  %+v", 404, o.Payload)
+}
+
+func (o *UpdateImmuRuleNotFound) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *UpdateImmuRuleNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewUpdateImmuRuleInternalServerError creates a UpdateImmuRuleInternalServerError with default headers values
 func NewUpdateImmuRuleInternalServerError() *UpdateImmuRuleInternalServerError {
 	return &UpdateImmuRuleInternalServerError{}
@@ -353,7 +434,7 @@ func NewUpdateImmuRuleInternalServerError() *UpdateImmuRuleInternalServerError {
 /*
 UpdateImmuRuleInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type UpdateImmuRuleInternalServerError struct {
 

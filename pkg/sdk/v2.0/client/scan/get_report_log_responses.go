@@ -133,7 +133,7 @@ func NewGetReportLogBadRequest() *GetReportLogBadRequest {
 /*
 GetReportLogBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetReportLogBadRequest struct {
 
@@ -208,7 +208,7 @@ func NewGetReportLogUnauthorized() *GetReportLogUnauthorized {
 /*
 GetReportLogUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetReportLogUnauthorized struct {
 
@@ -283,7 +283,7 @@ func NewGetReportLogForbidden() *GetReportLogForbidden {
 /*
 GetReportLogForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetReportLogForbidden struct {
 
@@ -358,7 +358,7 @@ func NewGetReportLogNotFound() *GetReportLogNotFound {
 /*
 GetReportLogNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetReportLogNotFound struct {
 
@@ -433,7 +433,7 @@ func NewGetReportLogInternalServerError() *GetReportLogInternalServerError {
 /*
 GetReportLogInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetReportLogInternalServerError struct {
 

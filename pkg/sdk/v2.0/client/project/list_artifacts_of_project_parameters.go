@@ -137,6 +137,12 @@ type ListArtifactsOfProjectParams struct {
 	*/
 	WithImmutableStatus *bool
 
+	/* WithInheritedAccessory.
+
+	   Specify whether the accessories of the parent OCI index(es) referencing the artifact are included, in the separate inherited_accessories field. Off by default because it costs an extra reference lookup per artifact.
+	*/
+	WithInheritedAccessory *bool
+
 	/* WithLabel.
 
 	   Specify whether the labels are included inside the returning artifacts
@@ -195,6 +201,8 @@ func (o *ListArtifactsOfProjectParams) SetDefaults() {
 
 		withImmutableStatusDefault = bool(false)
 
+		withInheritedAccessoryDefault = bool(false)
+
 		withLabelDefault = bool(false)
 
 		withSbomOverviewDefault = bool(false)
@@ -212,6 +220,7 @@ func (o *ListArtifactsOfProjectParams) SetDefaults() {
 		PageSize:               &pageSizeDefault,
 		WithAccessory:          &withAccessoryDefault,
 		WithImmutableStatus:    &withImmutableStatusDefault,
+		WithInheritedAccessory: &withInheritedAccessoryDefault,
 		WithLabel:              &withLabelDefault,
 		WithSbomOverview:       &withSbomOverviewDefault,
 		WithScanOverview:       &withScanOverviewDefault,
@@ -376,6 +385,17 @@ func (o *ListArtifactsOfProjectParams) WithWithImmutableStatus(withImmutableStat
 // SetWithImmutableStatus adds the withImmutableStatus to the list artifacts of project params
 func (o *ListArtifactsOfProjectParams) SetWithImmutableStatus(withImmutableStatus *bool) {
 	o.WithImmutableStatus = withImmutableStatus
+}
+
+// WithWithInheritedAccessory adds the withInheritedAccessory to the list artifacts of project params
+func (o *ListArtifactsOfProjectParams) WithWithInheritedAccessory(withInheritedAccessory *bool) *ListArtifactsOfProjectParams {
+	o.SetWithInheritedAccessory(withInheritedAccessory)
+	return o
+}
+
+// SetWithInheritedAccessory adds the withInheritedAccessory to the list artifacts of project params
+func (o *ListArtifactsOfProjectParams) SetWithInheritedAccessory(withInheritedAccessory *bool) {
+	o.WithInheritedAccessory = withInheritedAccessory
 }
 
 // WithWithLabel adds the withLabel to the list artifacts of project params
@@ -573,6 +593,23 @@ func (o *ListArtifactsOfProjectParams) WriteToRequest(r runtime.ClientRequest, r
 		if qWithImmutableStatus != "" {
 
 			if err := r.SetQueryParam("with_immutable_status", qWithImmutableStatus); err != nil {
+				return err
+			}
+		}
+	}
+
+	if o.WithInheritedAccessory != nil {
+
+		// query param with_inherited_accessory
+		var qrWithInheritedAccessory bool
+
+		if o.WithInheritedAccessory != nil {
+			qrWithInheritedAccessory = *o.WithInheritedAccessory
+		}
+		qWithInheritedAccessory := swag.FormatBool(qrWithInheritedAccessory)
+		if qWithInheritedAccessory != "" {
+
+			if err := r.SetQueryParam("with_inherited_accessory", qWithInheritedAccessory); err != nil {
 				return err
 			}
 		}

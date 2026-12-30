@@ -134,7 +134,7 @@ func NewDeleteProjectBadRequest() *DeleteProjectBadRequest {
 /*
 DeleteProjectBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type DeleteProjectBadRequest struct {
 
@@ -209,7 +209,7 @@ func NewDeleteProjectForbidden() *DeleteProjectForbidden {
 /*
 DeleteProjectForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteProjectForbidden struct {
 
@@ -284,7 +284,7 @@ func NewDeleteProjectNotFound() *DeleteProjectNotFound {
 /*
 DeleteProjectNotFound describes a response with status code 404, with default header values.
 
-Not found
+Project not found. No project exists with the specified name or ID.
 */
 type DeleteProjectNotFound struct {
 
@@ -359,7 +359,7 @@ func NewDeleteProjectPreconditionFailed() *DeleteProjectPreconditionFailed {
 /*
 DeleteProjectPreconditionFailed describes a response with status code 412, with default header values.
 
-Precondition failed
+Project cannot be deleted. The project still contains repositories or has pending tasks.
 */
 type DeleteProjectPreconditionFailed struct {
 
@@ -434,7 +434,7 @@ func NewDeleteProjectInternalServerError() *DeleteProjectInternalServerError {
 /*
 DeleteProjectInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteProjectInternalServerError struct {
 

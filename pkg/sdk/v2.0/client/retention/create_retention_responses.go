@@ -139,7 +139,7 @@ func NewCreateRetentionBadRequest() *CreateRetentionBadRequest {
 /*
 CreateRetentionBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateRetentionBadRequest struct {
 
@@ -214,7 +214,7 @@ func NewCreateRetentionUnauthorized() *CreateRetentionUnauthorized {
 /*
 CreateRetentionUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateRetentionUnauthorized struct {
 
@@ -289,7 +289,7 @@ func NewCreateRetentionForbidden() *CreateRetentionForbidden {
 /*
 CreateRetentionForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CreateRetentionForbidden struct {
 
@@ -364,7 +364,7 @@ func NewCreateRetentionInternalServerError() *CreateRetentionInternalServerError
 /*
 CreateRetentionInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateRetentionInternalServerError struct {
 

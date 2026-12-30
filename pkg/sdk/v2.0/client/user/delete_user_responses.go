@@ -128,7 +128,7 @@ func NewDeleteUserUnauthorized() *DeleteUserUnauthorized {
 /*
 DeleteUserUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteUserUnauthorized struct {
 
@@ -203,7 +203,7 @@ func NewDeleteUserForbidden() *DeleteUserForbidden {
 /*
 DeleteUserForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteUserForbidden struct {
 
@@ -278,7 +278,7 @@ func NewDeleteUserNotFound() *DeleteUserNotFound {
 /*
 DeleteUserNotFound describes a response with status code 404, with default header values.
 
-Not found
+User not found. No user exists with the specified ID.
 */
 type DeleteUserNotFound struct {
 
@@ -353,7 +353,7 @@ func NewDeleteUserInternalServerError() *DeleteUserInternalServerError {
 /*
 DeleteUserInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteUserInternalServerError struct {
 

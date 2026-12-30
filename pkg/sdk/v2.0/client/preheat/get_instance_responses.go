@@ -135,7 +135,7 @@ func NewGetInstanceBadRequest() *GetInstanceBadRequest {
 /*
 GetInstanceBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetInstanceBadRequest struct {
 
@@ -210,7 +210,7 @@ func NewGetInstanceUnauthorized() *GetInstanceUnauthorized {
 /*
 GetInstanceUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetInstanceUnauthorized struct {
 
@@ -285,7 +285,7 @@ func NewGetInstanceForbidden() *GetInstanceForbidden {
 /*
 GetInstanceForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetInstanceForbidden struct {
 
@@ -360,7 +360,7 @@ func NewGetInstanceNotFound() *GetInstanceNotFound {
 /*
 GetInstanceNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetInstanceNotFound struct {
 
@@ -435,7 +435,7 @@ func NewGetInstanceInternalServerError() *GetInstanceInternalServerError {
 /*
 GetInstanceInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetInstanceInternalServerError struct {
 

@@ -145,7 +145,7 @@ func NewCreateUserBadRequest() *CreateUserBadRequest {
 /*
 CreateUserBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateUserBadRequest struct {
 
@@ -220,7 +220,7 @@ func NewCreateUserUnauthorized() *CreateUserUnauthorized {
 /*
 CreateUserUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateUserUnauthorized struct {
 
@@ -295,9 +295,15 @@ func NewCreateUserForbidden() *CreateUserForbidden {
 /*
 CreateUserForbidden describes a response with status code 403, with default header values.
 
-When the  self registration is disabled, non-admin does not have permission to create user.  When self registration is enabled, this API can only be called from UI portal, calling it via script will get a 403 error.
+When self-registration is disabled, only admins can create users. When self-registration is enabled, user creation via API is not permitted (UI only).
 */
 type CreateUserForbidden struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this create user forbidden response has a 2xx status code
@@ -326,14 +332,32 @@ func (o *CreateUserForbidden) IsCode(code int) bool {
 }
 
 func (o *CreateUserForbidden) Error() string {
-	return fmt.Sprintf("[POST /users][%d] createUserForbidden ", 403)
+	return fmt.Sprintf("[POST /users][%d] createUserForbidden  %+v", 403, o.Payload)
 }
 
 func (o *CreateUserForbidden) String() string {
-	return fmt.Sprintf("[POST /users][%d] createUserForbidden ", 403)
+	return fmt.Sprintf("[POST /users][%d] createUserForbidden  %+v", 403, o.Payload)
+}
+
+func (o *CreateUserForbidden) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *CreateUserForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }
@@ -346,7 +370,7 @@ func NewCreateUserConflict() *CreateUserConflict {
 /*
 CreateUserConflict describes a response with status code 409, with default header values.
 
-Conflict
+Username already exists. A user with the same username already exists in Harbor.
 */
 type CreateUserConflict struct {
 
@@ -421,7 +445,7 @@ func NewCreateUserInternalServerError() *CreateUserInternalServerError {
 /*
 CreateUserInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateUserInternalServerError struct {
 

@@ -135,7 +135,7 @@ func NewGetArtifactBadRequest() *GetArtifactBadRequest {
 /*
 GetArtifactBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetArtifactBadRequest struct {
 
@@ -210,7 +210,7 @@ func NewGetArtifactUnauthorized() *GetArtifactUnauthorized {
 /*
 GetArtifactUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetArtifactUnauthorized struct {
 
@@ -285,7 +285,7 @@ func NewGetArtifactForbidden() *GetArtifactForbidden {
 /*
 GetArtifactForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetArtifactForbidden struct {
 
@@ -360,7 +360,7 @@ func NewGetArtifactNotFound() *GetArtifactNotFound {
 /*
 GetArtifactNotFound describes a response with status code 404, with default header values.
 
-Not found
+Artifact not found. No artifact exists for the given reference in this project and repository.
 */
 type GetArtifactNotFound struct {
 
@@ -435,7 +435,7 @@ func NewGetArtifactInternalServerError() *GetArtifactInternalServerError {
 /*
 GetArtifactInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetArtifactInternalServerError struct {
 

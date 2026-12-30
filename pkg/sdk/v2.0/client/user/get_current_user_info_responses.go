@@ -35,6 +35,12 @@ func (o *GetCurrentUserInfoReader) ReadResponse(response runtime.ClientResponse,
 			return nil, err
 		}
 		return nil, result
+	case 412:
+		result := NewGetCurrentUserInfoPreconditionFailed()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewGetCurrentUserInfoInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -117,7 +123,7 @@ func NewGetCurrentUserInfoUnauthorized() *GetCurrentUserInfoUnauthorized {
 /*
 GetCurrentUserInfoUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetCurrentUserInfoUnauthorized struct {
 
@@ -184,6 +190,81 @@ func (o *GetCurrentUserInfoUnauthorized) readResponse(response runtime.ClientRes
 	return nil
 }
 
+// NewGetCurrentUserInfoPreconditionFailed creates a GetCurrentUserInfoPreconditionFailed with default headers values
+func NewGetCurrentUserInfoPreconditionFailed() *GetCurrentUserInfoPreconditionFailed {
+	return &GetCurrentUserInfoPreconditionFailed{}
+}
+
+/*
+GetCurrentUserInfoPreconditionFailed describes a response with status code 412, with default header values.
+
+Precondition failed. A dependency or policy check failed; inspect the `errors` array for the constraint that was violated.
+*/
+type GetCurrentUserInfoPreconditionFailed struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this get current user info precondition failed response has a 2xx status code
+func (o *GetCurrentUserInfoPreconditionFailed) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get current user info precondition failed response has a 3xx status code
+func (o *GetCurrentUserInfoPreconditionFailed) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get current user info precondition failed response has a 4xx status code
+func (o *GetCurrentUserInfoPreconditionFailed) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get current user info precondition failed response has a 5xx status code
+func (o *GetCurrentUserInfoPreconditionFailed) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get current user info precondition failed response a status code equal to that given
+func (o *GetCurrentUserInfoPreconditionFailed) IsCode(code int) bool {
+	return code == 412
+}
+
+func (o *GetCurrentUserInfoPreconditionFailed) Error() string {
+	return fmt.Sprintf("[GET /users/current][%d] getCurrentUserInfoPreconditionFailed  %+v", 412, o.Payload)
+}
+
+func (o *GetCurrentUserInfoPreconditionFailed) String() string {
+	return fmt.Sprintf("[GET /users/current][%d] getCurrentUserInfoPreconditionFailed  %+v", 412, o.Payload)
+}
+
+func (o *GetCurrentUserInfoPreconditionFailed) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *GetCurrentUserInfoPreconditionFailed) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewGetCurrentUserInfoInternalServerError creates a GetCurrentUserInfoInternalServerError with default headers values
 func NewGetCurrentUserInfoInternalServerError() *GetCurrentUserInfoInternalServerError {
 	return &GetCurrentUserInfoInternalServerError{}
@@ -192,7 +273,7 @@ func NewGetCurrentUserInfoInternalServerError() *GetCurrentUserInfoInternalServe
 /*
 GetCurrentUserInfoInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetCurrentUserInfoInternalServerError struct {
 

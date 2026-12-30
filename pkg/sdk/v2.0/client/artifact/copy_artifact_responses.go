@@ -151,7 +151,7 @@ func NewCopyArtifactBadRequest() *CopyArtifactBadRequest {
 /*
 CopyArtifactBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CopyArtifactBadRequest struct {
 
@@ -226,7 +226,7 @@ func NewCopyArtifactUnauthorized() *CopyArtifactUnauthorized {
 /*
 CopyArtifactUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CopyArtifactUnauthorized struct {
 
@@ -301,7 +301,7 @@ func NewCopyArtifactForbidden() *CopyArtifactForbidden {
 /*
 CopyArtifactForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CopyArtifactForbidden struct {
 
@@ -376,7 +376,7 @@ func NewCopyArtifactNotFound() *CopyArtifactNotFound {
 /*
 CopyArtifactNotFound describes a response with status code 404, with default header values.
 
-Not found
+Source artifact or target repository not found.
 */
 type CopyArtifactNotFound struct {
 
@@ -451,7 +451,7 @@ func NewCopyArtifactMethodNotAllowed() *CopyArtifactMethodNotAllowed {
 /*
 CopyArtifactMethodNotAllowed describes a response with status code 405, with default header values.
 
-Method not allowed
+Method not allowed.
 */
 type CopyArtifactMethodNotAllowed struct {
 
@@ -526,7 +526,7 @@ func NewCopyArtifactInternalServerError() *CopyArtifactInternalServerError {
 /*
 CopyArtifactInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CopyArtifactInternalServerError struct {
 

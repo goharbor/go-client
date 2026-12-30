@@ -140,7 +140,7 @@ func NewStopScanArtifactBadRequest() *StopScanArtifactBadRequest {
 /*
 StopScanArtifactBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type StopScanArtifactBadRequest struct {
 
@@ -215,7 +215,7 @@ func NewStopScanArtifactUnauthorized() *StopScanArtifactUnauthorized {
 /*
 StopScanArtifactUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type StopScanArtifactUnauthorized struct {
 
@@ -290,7 +290,7 @@ func NewStopScanArtifactForbidden() *StopScanArtifactForbidden {
 /*
 StopScanArtifactForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type StopScanArtifactForbidden struct {
 
@@ -365,7 +365,7 @@ func NewStopScanArtifactNotFound() *StopScanArtifactNotFound {
 /*
 StopScanArtifactNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type StopScanArtifactNotFound struct {
 
@@ -440,7 +440,7 @@ func NewStopScanArtifactUnprocessableEntity() *StopScanArtifactUnprocessableEnti
 /*
 StopScanArtifactUnprocessableEntity describes a response with status code 422, with default header values.
 
-Unsupported Type
+Unprocessable entity. The request was well-formed but could not be processed (for example, due to validation errors). Inspect the `errors` array in the response body for details.
 */
 type StopScanArtifactUnprocessableEntity struct {
 
@@ -515,7 +515,7 @@ func NewStopScanArtifactInternalServerError() *StopScanArtifactInternalServerErr
 /*
 StopScanArtifactInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type StopScanArtifactInternalServerError struct {
 

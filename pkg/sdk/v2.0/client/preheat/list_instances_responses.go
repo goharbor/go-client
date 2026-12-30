@@ -162,7 +162,7 @@ func NewListInstancesBadRequest() *ListInstancesBadRequest {
 /*
 ListInstancesBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListInstancesBadRequest struct {
 
@@ -237,7 +237,7 @@ func NewListInstancesUnauthorized() *ListInstancesUnauthorized {
 /*
 ListInstancesUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListInstancesUnauthorized struct {
 
@@ -312,7 +312,7 @@ func NewListInstancesForbidden() *ListInstancesForbidden {
 /*
 ListInstancesForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListInstancesForbidden struct {
 
@@ -387,7 +387,7 @@ func NewListInstancesNotFound() *ListInstancesNotFound {
 /*
 ListInstancesNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ListInstancesNotFound struct {
 
@@ -462,7 +462,7 @@ func NewListInstancesInternalServerError() *ListInstancesInternalServerError {
 /*
 ListInstancesInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListInstancesInternalServerError struct {
 

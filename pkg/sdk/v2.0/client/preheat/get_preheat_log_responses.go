@@ -145,7 +145,7 @@ func NewGetPreheatLogBadRequest() *GetPreheatLogBadRequest {
 /*
 GetPreheatLogBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetPreheatLogBadRequest struct {
 
@@ -220,7 +220,7 @@ func NewGetPreheatLogUnauthorized() *GetPreheatLogUnauthorized {
 /*
 GetPreheatLogUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetPreheatLogUnauthorized struct {
 
@@ -295,7 +295,7 @@ func NewGetPreheatLogForbidden() *GetPreheatLogForbidden {
 /*
 GetPreheatLogForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetPreheatLogForbidden struct {
 
@@ -370,7 +370,7 @@ func NewGetPreheatLogNotFound() *GetPreheatLogNotFound {
 /*
 GetPreheatLogNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetPreheatLogNotFound struct {
 
@@ -445,7 +445,7 @@ func NewGetPreheatLogInternalServerError() *GetPreheatLogInternalServerError {
 /*
 GetPreheatLogInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetPreheatLogInternalServerError struct {
 

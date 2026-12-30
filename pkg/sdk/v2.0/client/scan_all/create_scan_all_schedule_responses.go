@@ -151,7 +151,7 @@ func NewCreateScanAllScheduleBadRequest() *CreateScanAllScheduleBadRequest {
 /*
 CreateScanAllScheduleBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateScanAllScheduleBadRequest struct {
 
@@ -226,7 +226,7 @@ func NewCreateScanAllScheduleUnauthorized() *CreateScanAllScheduleUnauthorized {
 /*
 CreateScanAllScheduleUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateScanAllScheduleUnauthorized struct {
 
@@ -301,7 +301,7 @@ func NewCreateScanAllScheduleForbidden() *CreateScanAllScheduleForbidden {
 /*
 CreateScanAllScheduleForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CreateScanAllScheduleForbidden struct {
 
@@ -376,7 +376,7 @@ func NewCreateScanAllScheduleConflict() *CreateScanAllScheduleConflict {
 /*
 CreateScanAllScheduleConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type CreateScanAllScheduleConflict struct {
 
@@ -451,7 +451,7 @@ func NewCreateScanAllSchedulePreconditionFailed() *CreateScanAllSchedulePrecondi
 /*
 CreateScanAllSchedulePreconditionFailed describes a response with status code 412, with default header values.
 
-Precondition failed
+Precondition failed. A dependency or policy check failed; inspect the `errors` array for the constraint that was violated.
 */
 type CreateScanAllSchedulePreconditionFailed struct {
 
@@ -526,7 +526,7 @@ func NewCreateScanAllScheduleInternalServerError() *CreateScanAllScheduleInterna
 /*
 CreateScanAllScheduleInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateScanAllScheduleInternalServerError struct {
 

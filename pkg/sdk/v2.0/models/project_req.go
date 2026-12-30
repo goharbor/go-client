@@ -35,6 +35,11 @@ type ProjectReq struct {
 	// The ID of referenced registry when creating the proxy cache project
 	RegistryID *int64 `json:"registry_id,omitempty"`
 
+	// The number of days since the last pull for the retention policy created with a proxy cache project. Omitted or null uses seven days. Zero is a valid retention threshold and does not disable retention. Only supported when creating a proxy cache project; rejected for ordinary projects and project updates.
+	// Maximum: 18250
+	// Minimum: 0
+	RetentionDays *int64 `json:"retention_days,omitempty"`
+
 	// The storage quota of the project.
 	StorageLimit *int64 `json:"storage_limit,omitempty"`
 }
@@ -52,6 +57,10 @@ func (m *ProjectReq) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateProjectName(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateRetentionDays(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -105,6 +114,22 @@ func (m *ProjectReq) validateProjectName(formats strfmt.Registry) error {
 	}
 
 	if err := validate.MaxLength("project_name", "body", m.ProjectName, 255); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *ProjectReq) validateRetentionDays(formats strfmt.Registry) error {
+	if swag.IsZero(m.RetentionDays) { // not required
+		return nil
+	}
+
+	if err := validate.MinimumInt("retention_days", "body", *m.RetentionDays, 0, false); err != nil {
+		return err
+	}
+
+	if err := validate.MaximumInt("retention_days", "body", *m.RetentionDays, 18250, false); err != nil {
 		return err
 	}
 

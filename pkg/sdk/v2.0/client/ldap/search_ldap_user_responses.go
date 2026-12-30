@@ -127,7 +127,7 @@ func NewSearchLdapUserBadRequest() *SearchLdapUserBadRequest {
 /*
 SearchLdapUserBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type SearchLdapUserBadRequest struct {
 
@@ -202,7 +202,7 @@ func NewSearchLdapUserUnauthorized() *SearchLdapUserUnauthorized {
 /*
 SearchLdapUserUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type SearchLdapUserUnauthorized struct {
 
@@ -277,7 +277,7 @@ func NewSearchLdapUserForbidden() *SearchLdapUserForbidden {
 /*
 SearchLdapUserForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type SearchLdapUserForbidden struct {
 
@@ -352,7 +352,7 @@ func NewSearchLdapUserInternalServerError() *SearchLdapUserInternalServerError {
 /*
 SearchLdapUserInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type SearchLdapUserInternalServerError struct {
 

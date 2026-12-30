@@ -123,7 +123,7 @@ func NewGetIconBadRequest() *GetIconBadRequest {
 /*
 GetIconBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetIconBadRequest struct {
 
@@ -198,7 +198,7 @@ func NewGetIconNotFound() *GetIconNotFound {
 /*
 GetIconNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetIconNotFound struct {
 
@@ -273,7 +273,7 @@ func NewGetIconInternalServerError() *GetIconInternalServerError {
 /*
 GetIconInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetIconInternalServerError struct {
 

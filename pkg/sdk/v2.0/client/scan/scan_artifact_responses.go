@@ -140,7 +140,7 @@ func NewScanArtifactBadRequest() *ScanArtifactBadRequest {
 /*
 ScanArtifactBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ScanArtifactBadRequest struct {
 
@@ -215,7 +215,7 @@ func NewScanArtifactUnauthorized() *ScanArtifactUnauthorized {
 /*
 ScanArtifactUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ScanArtifactUnauthorized struct {
 
@@ -290,7 +290,7 @@ func NewScanArtifactForbidden() *ScanArtifactForbidden {
 /*
 ScanArtifactForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ScanArtifactForbidden struct {
 
@@ -365,7 +365,7 @@ func NewScanArtifactNotFound() *ScanArtifactNotFound {
 /*
 ScanArtifactNotFound describes a response with status code 404, with default header values.
 
-Not found
+Artifact not found. No artifact with the specified reference exists in this repository.
 */
 type ScanArtifactNotFound struct {
 
@@ -440,7 +440,7 @@ func NewScanArtifactUnprocessableEntity() *ScanArtifactUnprocessableEntity {
 /*
 ScanArtifactUnprocessableEntity describes a response with status code 422, with default header values.
 
-Unsupported Type
+The artifact does not support scanning (for example, it is an image index with no directly scannable layers).
 */
 type ScanArtifactUnprocessableEntity struct {
 
@@ -515,7 +515,7 @@ func NewScanArtifactInternalServerError() *ScanArtifactInternalServerError {
 /*
 ScanArtifactInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ScanArtifactInternalServerError struct {
 

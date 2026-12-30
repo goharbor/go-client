@@ -150,7 +150,7 @@ func NewListAuditLogExtsBadRequest() *ListAuditLogExtsBadRequest {
 /*
 ListAuditLogExtsBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListAuditLogExtsBadRequest struct {
 
@@ -225,7 +225,7 @@ func NewListAuditLogExtsUnauthorized() *ListAuditLogExtsUnauthorized {
 /*
 ListAuditLogExtsUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListAuditLogExtsUnauthorized struct {
 
@@ -300,7 +300,7 @@ func NewListAuditLogExtsInternalServerError() *ListAuditLogExtsInternalServerErr
 /*
 ListAuditLogExtsInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListAuditLogExtsInternalServerError struct {
 

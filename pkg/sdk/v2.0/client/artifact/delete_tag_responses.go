@@ -128,7 +128,7 @@ func NewDeleteTagUnauthorized() *DeleteTagUnauthorized {
 /*
 DeleteTagUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteTagUnauthorized struct {
 
@@ -203,7 +203,7 @@ func NewDeleteTagForbidden() *DeleteTagForbidden {
 /*
 DeleteTagForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteTagForbidden struct {
 
@@ -278,7 +278,7 @@ func NewDeleteTagNotFound() *DeleteTagNotFound {
 /*
 DeleteTagNotFound describes a response with status code 404, with default header values.
 
-Not found
+Tag not found. The specified tag does not exist on this artifact.
 */
 type DeleteTagNotFound struct {
 
@@ -353,7 +353,7 @@ func NewDeleteTagInternalServerError() *DeleteTagInternalServerError {
 /*
 DeleteTagInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteTagInternalServerError struct {
 

@@ -139,7 +139,7 @@ func NewCreateProjectBadRequest() *CreateProjectBadRequest {
 /*
 CreateProjectBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateProjectBadRequest struct {
 
@@ -214,7 +214,7 @@ func NewCreateProjectUnauthorized() *CreateProjectUnauthorized {
 /*
 CreateProjectUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateProjectUnauthorized struct {
 
@@ -289,7 +289,7 @@ func NewCreateProjectConflict() *CreateProjectConflict {
 /*
 CreateProjectConflict describes a response with status code 409, with default header values.
 
-Conflict
+Project name already exists.
 */
 type CreateProjectConflict struct {
 
@@ -364,7 +364,7 @@ func NewCreateProjectInternalServerError() *CreateProjectInternalServerError {
 /*
 CreateProjectInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateProjectInternalServerError struct {
 

@@ -29,6 +29,18 @@ func (o *GetRentenitionMetadataReader) ReadResponse(response runtime.ClientRespo
 			return nil, err
 		}
 		return result, nil
+	case 401:
+		result := NewGetRentenitionMetadataUnauthorized()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 500:
+		result := NewGetRentenitionMetadataInternalServerError()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	default:
 		return nil, runtime.NewAPIError("response status code does not match any response statuses defined for this endpoint in the swagger spec", response, response.Code())
 	}
@@ -88,6 +100,156 @@ func (o *GetRentenitionMetadataOK) GetPayload() *models.RetentionMetadata {
 func (o *GetRentenitionMetadataOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	o.Payload = new(models.RetentionMetadata)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewGetRentenitionMetadataUnauthorized creates a GetRentenitionMetadataUnauthorized with default headers values
+func NewGetRentenitionMetadataUnauthorized() *GetRentenitionMetadataUnauthorized {
+	return &GetRentenitionMetadataUnauthorized{}
+}
+
+/*
+GetRentenitionMetadataUnauthorized describes a response with status code 401, with default header values.
+
+Unauthorized. Authentication is required to access this resource.
+*/
+type GetRentenitionMetadataUnauthorized struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this get rentenition metadata unauthorized response has a 2xx status code
+func (o *GetRentenitionMetadataUnauthorized) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get rentenition metadata unauthorized response has a 3xx status code
+func (o *GetRentenitionMetadataUnauthorized) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get rentenition metadata unauthorized response has a 4xx status code
+func (o *GetRentenitionMetadataUnauthorized) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get rentenition metadata unauthorized response has a 5xx status code
+func (o *GetRentenitionMetadataUnauthorized) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get rentenition metadata unauthorized response a status code equal to that given
+func (o *GetRentenitionMetadataUnauthorized) IsCode(code int) bool {
+	return code == 401
+}
+
+func (o *GetRentenitionMetadataUnauthorized) Error() string {
+	return fmt.Sprintf("[GET /retentions/metadatas][%d] getRentenitionMetadataUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *GetRentenitionMetadataUnauthorized) String() string {
+	return fmt.Sprintf("[GET /retentions/metadatas][%d] getRentenitionMetadataUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *GetRentenitionMetadataUnauthorized) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *GetRentenitionMetadataUnauthorized) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewGetRentenitionMetadataInternalServerError creates a GetRentenitionMetadataInternalServerError with default headers values
+func NewGetRentenitionMetadataInternalServerError() *GetRentenitionMetadataInternalServerError {
+	return &GetRentenitionMetadataInternalServerError{}
+}
+
+/*
+GetRentenitionMetadataInternalServerError describes a response with status code 500, with default header values.
+
+Internal server error. Inspect the `errors` array in the response body for details.
+*/
+type GetRentenitionMetadataInternalServerError struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this get rentenition metadata internal server error response has a 2xx status code
+func (o *GetRentenitionMetadataInternalServerError) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get rentenition metadata internal server error response has a 3xx status code
+func (o *GetRentenitionMetadataInternalServerError) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get rentenition metadata internal server error response has a 4xx status code
+func (o *GetRentenitionMetadataInternalServerError) IsClientError() bool {
+	return false
+}
+
+// IsServerError returns true when this get rentenition metadata internal server error response has a 5xx status code
+func (o *GetRentenitionMetadataInternalServerError) IsServerError() bool {
+	return true
+}
+
+// IsCode returns true when this get rentenition metadata internal server error response a status code equal to that given
+func (o *GetRentenitionMetadataInternalServerError) IsCode(code int) bool {
+	return code == 500
+}
+
+func (o *GetRentenitionMetadataInternalServerError) Error() string {
+	return fmt.Sprintf("[GET /retentions/metadatas][%d] getRentenitionMetadataInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *GetRentenitionMetadataInternalServerError) String() string {
+	return fmt.Sprintf("[GET /retentions/metadatas][%d] getRentenitionMetadataInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *GetRentenitionMetadataInternalServerError) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *GetRentenitionMetadataInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

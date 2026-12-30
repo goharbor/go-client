@@ -50,6 +50,9 @@ type ReplicationTask struct {
 
 	// The status of the task
 	Status string `json:"status,omitempty"`
+
+	// The status message of the task
+	StatusMessage string `json:"status_message,omitempty"`
 }
 
 // Validate validates this replication task

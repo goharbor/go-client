@@ -128,7 +128,7 @@ func NewDeleteArtifactUnauthorized() *DeleteArtifactUnauthorized {
 /*
 DeleteArtifactUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteArtifactUnauthorized struct {
 
@@ -203,7 +203,7 @@ func NewDeleteArtifactForbidden() *DeleteArtifactForbidden {
 /*
 DeleteArtifactForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteArtifactForbidden struct {
 
@@ -278,7 +278,7 @@ func NewDeleteArtifactNotFound() *DeleteArtifactNotFound {
 /*
 DeleteArtifactNotFound describes a response with status code 404, with default header values.
 
-Not found
+Artifact not found. No artifact with the specified reference exists in this repository.
 */
 type DeleteArtifactNotFound struct {
 
@@ -353,7 +353,7 @@ func NewDeleteArtifactInternalServerError() *DeleteArtifactInternalServerError {
 /*
 DeleteArtifactInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteArtifactInternalServerError struct {
 

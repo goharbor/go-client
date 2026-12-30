@@ -156,7 +156,7 @@ func NewListScannerCandidatesOfProjectBadRequest() *ListScannerCandidatesOfProje
 /*
 ListScannerCandidatesOfProjectBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListScannerCandidatesOfProjectBadRequest struct {
 
@@ -231,7 +231,7 @@ func NewListScannerCandidatesOfProjectUnauthorized() *ListScannerCandidatesOfPro
 /*
 ListScannerCandidatesOfProjectUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListScannerCandidatesOfProjectUnauthorized struct {
 
@@ -306,7 +306,7 @@ func NewListScannerCandidatesOfProjectForbidden() *ListScannerCandidatesOfProjec
 /*
 ListScannerCandidatesOfProjectForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListScannerCandidatesOfProjectForbidden struct {
 
@@ -381,7 +381,7 @@ func NewListScannerCandidatesOfProjectInternalServerError() *ListScannerCandidat
 /*
 ListScannerCandidatesOfProjectInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListScannerCandidatesOfProjectInternalServerError struct {
 

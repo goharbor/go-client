@@ -49,6 +49,12 @@ func (o *PingOIDCReader) ReadResponse(response runtime.ClientResponse, consumer 
 			return nil, err
 		}
 		return nil, result
+	case 500:
+		result := NewPingOIDCInternalServerError()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	default:
 		return nil, runtime.NewAPIError("response status code does not match any response statuses defined for this endpoint in the swagger spec", response, response.Code())
 	}
@@ -124,7 +130,7 @@ func NewPingOIDCBadRequest() *PingOIDCBadRequest {
 /*
 PingOIDCBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type PingOIDCBadRequest struct {
 
@@ -199,7 +205,7 @@ func NewPingOIDCUnauthorized() *PingOIDCUnauthorized {
 /*
 PingOIDCUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type PingOIDCUnauthorized struct {
 
@@ -274,7 +280,7 @@ func NewPingOIDCForbidden() *PingOIDCForbidden {
 /*
 PingOIDCForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type PingOIDCForbidden struct {
 
@@ -323,6 +329,81 @@ func (o *PingOIDCForbidden) GetPayload() *models.Errors {
 }
 
 func (o *PingOIDCForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewPingOIDCInternalServerError creates a PingOIDCInternalServerError with default headers values
+func NewPingOIDCInternalServerError() *PingOIDCInternalServerError {
+	return &PingOIDCInternalServerError{}
+}
+
+/*
+PingOIDCInternalServerError describes a response with status code 500, with default header values.
+
+Internal server error. Inspect the `errors` array in the response body for details.
+*/
+type PingOIDCInternalServerError struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this ping Oidc internal server error response has a 2xx status code
+func (o *PingOIDCInternalServerError) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this ping Oidc internal server error response has a 3xx status code
+func (o *PingOIDCInternalServerError) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this ping Oidc internal server error response has a 4xx status code
+func (o *PingOIDCInternalServerError) IsClientError() bool {
+	return false
+}
+
+// IsServerError returns true when this ping Oidc internal server error response has a 5xx status code
+func (o *PingOIDCInternalServerError) IsServerError() bool {
+	return true
+}
+
+// IsCode returns true when this ping Oidc internal server error response a status code equal to that given
+func (o *PingOIDCInternalServerError) IsCode(code int) bool {
+	return code == 500
+}
+
+func (o *PingOIDCInternalServerError) Error() string {
+	return fmt.Sprintf("[POST /system/oidc/ping][%d] pingOidcInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *PingOIDCInternalServerError) String() string {
+	return fmt.Sprintf("[POST /system/oidc/ping][%d] pingOidcInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *PingOIDCInternalServerError) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *PingOIDCInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-Request-Id
 	hdrXRequestID := response.GetHeader("X-Request-Id")

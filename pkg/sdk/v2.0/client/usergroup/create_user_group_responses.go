@@ -134,7 +134,7 @@ func NewCreateUserGroupBadRequest() *CreateUserGroupBadRequest {
 /*
 CreateUserGroupBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateUserGroupBadRequest struct {
 
@@ -209,7 +209,7 @@ func NewCreateUserGroupUnauthorized() *CreateUserGroupUnauthorized {
 /*
 CreateUserGroupUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateUserGroupUnauthorized struct {
 
@@ -284,7 +284,7 @@ func NewCreateUserGroupForbidden() *CreateUserGroupForbidden {
 /*
 CreateUserGroupForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CreateUserGroupForbidden struct {
 
@@ -359,7 +359,7 @@ func NewCreateUserGroupConflict() *CreateUserGroupConflict {
 /*
 CreateUserGroupConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type CreateUserGroupConflict struct {
 
@@ -434,7 +434,7 @@ func NewCreateUserGroupInternalServerError() *CreateUserGroupInternalServerError
 /*
 CreateUserGroupInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateUserGroupInternalServerError struct {
 

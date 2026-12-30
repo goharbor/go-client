@@ -123,7 +123,7 @@ func NewActionPendingJobsUnauthorized() *ActionPendingJobsUnauthorized {
 /*
 ActionPendingJobsUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ActionPendingJobsUnauthorized struct {
 
@@ -198,7 +198,7 @@ func NewActionPendingJobsForbidden() *ActionPendingJobsForbidden {
 /*
 ActionPendingJobsForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ActionPendingJobsForbidden struct {
 
@@ -273,7 +273,7 @@ func NewActionPendingJobsNotFound() *ActionPendingJobsNotFound {
 /*
 ActionPendingJobsNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ActionPendingJobsNotFound struct {
 
@@ -348,7 +348,7 @@ func NewActionPendingJobsUnprocessableEntity() *ActionPendingJobsUnprocessableEn
 /*
 ActionPendingJobsUnprocessableEntity describes a response with status code 422, with default header values.
 
-Unsupported Type
+Unprocessable entity. The request was well-formed but could not be processed (for example, due to validation errors). Inspect the `errors` array in the response body for details.
 */
 type ActionPendingJobsUnprocessableEntity struct {
 
@@ -423,7 +423,7 @@ func NewActionPendingJobsInternalServerError() *ActionPendingJobsInternalServerE
 /*
 ActionPendingJobsInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ActionPendingJobsInternalServerError struct {
 

@@ -128,7 +128,7 @@ func NewDeleteUserGroupBadRequest() *DeleteUserGroupBadRequest {
 /*
 DeleteUserGroupBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type DeleteUserGroupBadRequest struct {
 
@@ -203,7 +203,7 @@ func NewDeleteUserGroupUnauthorized() *DeleteUserGroupUnauthorized {
 /*
 DeleteUserGroupUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteUserGroupUnauthorized struct {
 
@@ -278,7 +278,7 @@ func NewDeleteUserGroupForbidden() *DeleteUserGroupForbidden {
 /*
 DeleteUserGroupForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteUserGroupForbidden struct {
 
@@ -353,7 +353,7 @@ func NewDeleteUserGroupInternalServerError() *DeleteUserGroupInternalServerError
 /*
 DeleteUserGroupInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteUserGroupInternalServerError struct {
 

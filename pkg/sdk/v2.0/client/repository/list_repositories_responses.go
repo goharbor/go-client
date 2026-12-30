@@ -55,6 +55,12 @@ func (o *ListRepositoriesReader) ReadResponse(response runtime.ClientResponse, c
 			return nil, err
 		}
 		return nil, result
+	case 422:
+		result := NewListRepositoriesUnprocessableEntity()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewListRepositoriesInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -162,7 +168,7 @@ func NewListRepositoriesBadRequest() *ListRepositoriesBadRequest {
 /*
 ListRepositoriesBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListRepositoriesBadRequest struct {
 
@@ -237,7 +243,7 @@ func NewListRepositoriesUnauthorized() *ListRepositoriesUnauthorized {
 /*
 ListRepositoriesUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListRepositoriesUnauthorized struct {
 
@@ -312,7 +318,7 @@ func NewListRepositoriesForbidden() *ListRepositoriesForbidden {
 /*
 ListRepositoriesForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListRepositoriesForbidden struct {
 
@@ -387,7 +393,7 @@ func NewListRepositoriesNotFound() *ListRepositoriesNotFound {
 /*
 ListRepositoriesNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ListRepositoriesNotFound struct {
 
@@ -454,6 +460,81 @@ func (o *ListRepositoriesNotFound) readResponse(response runtime.ClientResponse,
 	return nil
 }
 
+// NewListRepositoriesUnprocessableEntity creates a ListRepositoriesUnprocessableEntity with default headers values
+func NewListRepositoriesUnprocessableEntity() *ListRepositoriesUnprocessableEntity {
+	return &ListRepositoriesUnprocessableEntity{}
+}
+
+/*
+ListRepositoriesUnprocessableEntity describes a response with status code 422, with default header values.
+
+Unprocessable entity. The request was well-formed but could not be processed (for example, due to validation errors). Inspect the `errors` array in the response body for details.
+*/
+type ListRepositoriesUnprocessableEntity struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this list repositories unprocessable entity response has a 2xx status code
+func (o *ListRepositoriesUnprocessableEntity) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this list repositories unprocessable entity response has a 3xx status code
+func (o *ListRepositoriesUnprocessableEntity) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this list repositories unprocessable entity response has a 4xx status code
+func (o *ListRepositoriesUnprocessableEntity) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this list repositories unprocessable entity response has a 5xx status code
+func (o *ListRepositoriesUnprocessableEntity) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this list repositories unprocessable entity response a status code equal to that given
+func (o *ListRepositoriesUnprocessableEntity) IsCode(code int) bool {
+	return code == 422
+}
+
+func (o *ListRepositoriesUnprocessableEntity) Error() string {
+	return fmt.Sprintf("[GET /projects/{project_name}/repositories][%d] listRepositoriesUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *ListRepositoriesUnprocessableEntity) String() string {
+	return fmt.Sprintf("[GET /projects/{project_name}/repositories][%d] listRepositoriesUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *ListRepositoriesUnprocessableEntity) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *ListRepositoriesUnprocessableEntity) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewListRepositoriesInternalServerError creates a ListRepositoriesInternalServerError with default headers values
 func NewListRepositoriesInternalServerError() *ListRepositoriesInternalServerError {
 	return &ListRepositoriesInternalServerError{}
@@ -462,7 +543,7 @@ func NewListRepositoriesInternalServerError() *ListRepositoriesInternalServerErr
 /*
 ListRepositoriesInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListRepositoriesInternalServerError struct {
 

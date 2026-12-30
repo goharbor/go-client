@@ -143,7 +143,7 @@ func NewDownloadScanDataUnauthorized() *DownloadScanDataUnauthorized {
 /*
 DownloadScanDataUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DownloadScanDataUnauthorized struct {
 
@@ -218,7 +218,7 @@ func NewDownloadScanDataForbidden() *DownloadScanDataForbidden {
 /*
 DownloadScanDataForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DownloadScanDataForbidden struct {
 
@@ -293,7 +293,7 @@ func NewDownloadScanDataNotFound() *DownloadScanDataNotFound {
 /*
 DownloadScanDataNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type DownloadScanDataNotFound struct {
 
@@ -368,7 +368,7 @@ func NewDownloadScanDataInternalServerError() *DownloadScanDataInternalServerErr
 /*
 DownloadScanDataInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DownloadScanDataInternalServerError struct {
 

@@ -35,6 +35,18 @@ func (o *GetProjectReader) ReadResponse(response runtime.ClientResponse, consume
 			return nil, err
 		}
 		return nil, result
+	case 403:
+		result := NewGetProjectForbidden()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 404:
+		result := NewGetProjectNotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewGetProjectInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -117,7 +129,7 @@ func NewGetProjectUnauthorized() *GetProjectUnauthorized {
 /*
 GetProjectUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetProjectUnauthorized struct {
 
@@ -184,6 +196,156 @@ func (o *GetProjectUnauthorized) readResponse(response runtime.ClientResponse, c
 	return nil
 }
 
+// NewGetProjectForbidden creates a GetProjectForbidden with default headers values
+func NewGetProjectForbidden() *GetProjectForbidden {
+	return &GetProjectForbidden{}
+}
+
+/*
+GetProjectForbidden describes a response with status code 403, with default header values.
+
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
+*/
+type GetProjectForbidden struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this get project forbidden response has a 2xx status code
+func (o *GetProjectForbidden) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get project forbidden response has a 3xx status code
+func (o *GetProjectForbidden) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get project forbidden response has a 4xx status code
+func (o *GetProjectForbidden) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get project forbidden response has a 5xx status code
+func (o *GetProjectForbidden) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get project forbidden response a status code equal to that given
+func (o *GetProjectForbidden) IsCode(code int) bool {
+	return code == 403
+}
+
+func (o *GetProjectForbidden) Error() string {
+	return fmt.Sprintf("[GET /projects/{project_name_or_id}][%d] getProjectForbidden  %+v", 403, o.Payload)
+}
+
+func (o *GetProjectForbidden) String() string {
+	return fmt.Sprintf("[GET /projects/{project_name_or_id}][%d] getProjectForbidden  %+v", 403, o.Payload)
+}
+
+func (o *GetProjectForbidden) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *GetProjectForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewGetProjectNotFound creates a GetProjectNotFound with default headers values
+func NewGetProjectNotFound() *GetProjectNotFound {
+	return &GetProjectNotFound{}
+}
+
+/*
+GetProjectNotFound describes a response with status code 404, with default header values.
+
+Project not found. No project exists with the specified name or ID.
+*/
+type GetProjectNotFound struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this get project not found response has a 2xx status code
+func (o *GetProjectNotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get project not found response has a 3xx status code
+func (o *GetProjectNotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get project not found response has a 4xx status code
+func (o *GetProjectNotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get project not found response has a 5xx status code
+func (o *GetProjectNotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get project not found response a status code equal to that given
+func (o *GetProjectNotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+func (o *GetProjectNotFound) Error() string {
+	return fmt.Sprintf("[GET /projects/{project_name_or_id}][%d] getProjectNotFound  %+v", 404, o.Payload)
+}
+
+func (o *GetProjectNotFound) String() string {
+	return fmt.Sprintf("[GET /projects/{project_name_or_id}][%d] getProjectNotFound  %+v", 404, o.Payload)
+}
+
+func (o *GetProjectNotFound) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *GetProjectNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewGetProjectInternalServerError creates a GetProjectInternalServerError with default headers values
 func NewGetProjectInternalServerError() *GetProjectInternalServerError {
 	return &GetProjectInternalServerError{}
@@ -192,7 +354,7 @@ func NewGetProjectInternalServerError() *GetProjectInternalServerError {
 /*
 GetProjectInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetProjectInternalServerError struct {
 

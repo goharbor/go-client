@@ -128,7 +128,7 @@ func NewCreateScannerBadRequest() *CreateScannerBadRequest {
 /*
 CreateScannerBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateScannerBadRequest struct {
 
@@ -203,7 +203,7 @@ func NewCreateScannerUnauthorized() *CreateScannerUnauthorized {
 /*
 CreateScannerUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateScannerUnauthorized struct {
 
@@ -278,7 +278,7 @@ func NewCreateScannerForbidden() *CreateScannerForbidden {
 /*
 CreateScannerForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CreateScannerForbidden struct {
 
@@ -353,7 +353,7 @@ func NewCreateScannerInternalServerError() *CreateScannerInternalServerError {
 /*
 CreateScannerInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateScannerInternalServerError struct {
 

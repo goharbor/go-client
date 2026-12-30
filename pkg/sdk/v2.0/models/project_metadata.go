@@ -29,8 +29,23 @@ type ProjectMetadata struct {
 	// Whether cosign content trust is enabled or not. If it is enabled, user can't pull images without cosign signature from this project. The valid values are "true", "false".
 	EnableContentTrustCosign *string `json:"enable_content_trust_cosign,omitempty"`
 
+	// The max connection per artifact to the upstream registry in current proxy cache project, if it is -1, no limit to upstream registry connections
+	MaxUpstreamConn *string `json:"max_upstream_conn,omitempty"`
+
 	// Whether prevent the vulnerable images from running. The valid values are "true", "false".
 	PreventVul *string `json:"prevent_vul,omitempty"`
+
+	// Matching mode for proxy_cache_filter_pattern: "doublestar" (default, glob-style with ** support) or "regex". Only has value when the current project is a proxy cache project.
+	ProxyCacheFilterKind *string `json:"proxy_cache_filter_kind,omitempty"`
+
+	// Repository filter pattern for proxy cache project. Only repositories matching the pattern will be proxied. Empty means allow all. Only has value when the current project is a proxy cache project.
+	ProxyCacheFilterPattern *string `json:"proxy_cache_filter_pattern,omitempty"`
+
+	// Whether to serve images from local cache when they are removed from the upstream registry. The valid values are "true", "false".
+	ProxyCacheLocalOnNotFound *string `json:"proxy_cache_local_on_not_found,omitempty"`
+
+	// Whether the proxy cache project should proxy OCI 1.1 referrer API requests to the upstream registry. The valid values are "true", "false".
+	ProxyReferrerAPI *string `json:"proxy_referrer_api,omitempty"`
 
 	// The bandwidth limit of proxy cache, in Kbps (kilobits per second). It limits the communication between Harbor and the upstream registry, not the client and the Harbor.
 	ProxySpeedKb *string `json:"proxy_speed_kb,omitempty"`
@@ -38,10 +53,11 @@ type ProjectMetadata struct {
 	// The public status of the project. The valid values are "true", "false".
 	Public string `json:"public,omitempty"`
 
-	// The ID of the tag retention policy for the project
+	// The ID of the tag retention policy for the project.
 	RetentionID *string `json:"retention_id,omitempty"`
 
-	// Whether this project reuse the system level CVE allowlist as the allowlist of its own.  The valid values are "true", "false". If it is set to "true" the actual allowlist associate with this project, if any, will be ignored.
+	// Whether this project reuse the system level CVE allowlist as the allowlist of its own. The valid values are "true", "false".
+	// If it is set to "true" the actual allowlist associate with this project, if any, will be ignored.
 	ReuseSysCVEAllowlist *string `json:"reuse_sys_cve_allowlist,omitempty"`
 
 	// If the vulnerability is high than severity defined here, the images can't be pulled. The valid values are "none", "low", "medium", "high", "critical".

@@ -44,6 +44,17 @@ type Artifact struct {
 	// The ID of the artifact
 	ID int64 `json:"id,omitempty"`
 
+	// The signatures of the parent OCI index(es) that reference this artifact, both
+	// cosign and notation. A signature on an index covers the whole index, so a child
+	// manifest of a signed index is covered by that signature even though it carries
+	// none of its own. These entries describe the parent, not this artifact: their
+	// subject_artifact_digest is the index digest, so verifying them against this
+	// artifact's digest fails and they are not listed by the referrers API for this
+	// digest. Only returned when the with_inherited_accessory query parameter is set
+	// to true.
+	//
+	InheritedAccessories []*Accessory `json:"inherited_accessories,omitempty"`
+
 	// labels
 	Labels []*Label `json:"labels"`
 
@@ -106,6 +117,10 @@ func (m *Artifact) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateExtraAttrs(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateInheritedAccessories(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -221,6 +236,32 @@ func (m *Artifact) validateExtraAttrs(formats strfmt.Registry) error {
 			}
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (m *Artifact) validateInheritedAccessories(formats strfmt.Registry) error {
+	if swag.IsZero(m.InheritedAccessories) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.InheritedAccessories); i++ {
+		if swag.IsZero(m.InheritedAccessories[i]) { // not required
+			continue
+		}
+
+		if m.InheritedAccessories[i] != nil {
+			if err := m.InheritedAccessories[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("inherited_accessories" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("inherited_accessories" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil
@@ -386,6 +427,10 @@ func (m *Artifact) ContextValidate(ctx context.Context, formats strfmt.Registry)
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateInheritedAccessories(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateLabels(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -469,6 +514,26 @@ func (m *Artifact) contextValidateExtraAttrs(ctx context.Context, formats strfmt
 			return ce.ValidateName("extra_attrs")
 		}
 		return err
+	}
+
+	return nil
+}
+
+func (m *Artifact) contextValidateInheritedAccessories(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.InheritedAccessories); i++ {
+
+		if m.InheritedAccessories[i] != nil {
+			if err := m.InheritedAccessories[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("inherited_accessories" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("inherited_accessories" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil

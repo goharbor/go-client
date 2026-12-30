@@ -134,7 +134,7 @@ func NewUpdateQuotaBadRequest() *UpdateQuotaBadRequest {
 /*
 UpdateQuotaBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type UpdateQuotaBadRequest struct {
 
@@ -209,7 +209,7 @@ func NewUpdateQuotaUnauthorized() *UpdateQuotaUnauthorized {
 /*
 UpdateQuotaUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type UpdateQuotaUnauthorized struct {
 
@@ -284,7 +284,7 @@ func NewUpdateQuotaForbidden() *UpdateQuotaForbidden {
 /*
 UpdateQuotaForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type UpdateQuotaForbidden struct {
 
@@ -359,7 +359,7 @@ func NewUpdateQuotaNotFound() *UpdateQuotaNotFound {
 /*
 UpdateQuotaNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type UpdateQuotaNotFound struct {
 
@@ -434,7 +434,7 @@ func NewUpdateQuotaInternalServerError() *UpdateQuotaInternalServerError {
 /*
 UpdateQuotaInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type UpdateQuotaInternalServerError struct {
 

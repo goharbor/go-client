@@ -133,7 +133,7 @@ func NewGetGCLogBadRequest() *GetGCLogBadRequest {
 /*
 GetGCLogBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetGCLogBadRequest struct {
 
@@ -208,7 +208,7 @@ func NewGetGCLogUnauthorized() *GetGCLogUnauthorized {
 /*
 GetGCLogUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetGCLogUnauthorized struct {
 
@@ -283,7 +283,7 @@ func NewGetGCLogForbidden() *GetGCLogForbidden {
 /*
 GetGCLogForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetGCLogForbidden struct {
 
@@ -358,7 +358,7 @@ func NewGetGCLogNotFound() *GetGCLogNotFound {
 /*
 GetGCLogNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetGCLogNotFound struct {
 
@@ -433,7 +433,7 @@ func NewGetGCLogInternalServerError() *GetGCLogInternalServerError {
 /*
 GetGCLogInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetGCLogInternalServerError struct {
 

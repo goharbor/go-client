@@ -129,7 +129,7 @@ func NewGetScanAllScheduleUnauthorized() *GetScanAllScheduleUnauthorized {
 /*
 GetScanAllScheduleUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetScanAllScheduleUnauthorized struct {
 
@@ -204,7 +204,7 @@ func NewGetScanAllScheduleForbidden() *GetScanAllScheduleForbidden {
 /*
 GetScanAllScheduleForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetScanAllScheduleForbidden struct {
 
@@ -279,7 +279,7 @@ func NewGetScanAllSchedulePreconditionFailed() *GetScanAllSchedulePreconditionFa
 /*
 GetScanAllSchedulePreconditionFailed describes a response with status code 412, with default header values.
 
-Precondition failed
+Precondition failed. A dependency or policy check failed; inspect the `errors` array for the constraint that was violated.
 */
 type GetScanAllSchedulePreconditionFailed struct {
 
@@ -354,7 +354,7 @@ func NewGetScanAllScheduleInternalServerError() *GetScanAllScheduleInternalServe
 /*
 GetScanAllScheduleInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetScanAllScheduleInternalServerError struct {
 

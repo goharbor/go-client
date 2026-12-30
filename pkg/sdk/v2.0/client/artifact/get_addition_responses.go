@@ -151,7 +151,7 @@ func NewGetAdditionBadRequest() *GetAdditionBadRequest {
 /*
 GetAdditionBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetAdditionBadRequest struct {
 
@@ -226,7 +226,7 @@ func NewGetAdditionUnauthorized() *GetAdditionUnauthorized {
 /*
 GetAdditionUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetAdditionUnauthorized struct {
 
@@ -301,7 +301,7 @@ func NewGetAdditionForbidden() *GetAdditionForbidden {
 /*
 GetAdditionForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetAdditionForbidden struct {
 
@@ -376,7 +376,7 @@ func NewGetAdditionNotFound() *GetAdditionNotFound {
 /*
 GetAdditionNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetAdditionNotFound struct {
 
@@ -451,7 +451,7 @@ func NewGetAdditionUnprocessableEntity() *GetAdditionUnprocessableEntity {
 /*
 GetAdditionUnprocessableEntity describes a response with status code 422, with default header values.
 
-Unsupported Type
+Unprocessable entity. The request was well-formed but could not be processed (for example, due to validation errors). Inspect the `errors` array in the response body for details.
 */
 type GetAdditionUnprocessableEntity struct {
 
@@ -526,7 +526,7 @@ func NewGetAdditionInternalServerError() *GetAdditionInternalServerError {
 /*
 GetAdditionInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetAdditionInternalServerError struct {
 

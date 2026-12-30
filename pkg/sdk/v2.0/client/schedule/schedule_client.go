@@ -18,10 +18,14 @@ import (
 // API is the interface of the schedule client
 type API interface {
 	/*
-	   GetSchedulePaused Get scheduler paused status*/
+	   GetSchedulePaused gets scheduler paused status
+
+	   Get scheduler paused status*/
 	GetSchedulePaused(ctx context.Context, params *GetSchedulePausedParams) (*GetSchedulePausedOK, error)
 	/*
-	   ListSchedules List schedules*/
+	   ListSchedules lists schedules
+
+	   List schedules*/
 	ListSchedules(ctx context.Context, params *ListSchedulesParams) (*ListSchedulesOK, error)
 }
 
@@ -44,7 +48,9 @@ type Client struct {
 }
 
 /*
-GetSchedulePaused Get scheduler paused status
+GetSchedulePaused gets scheduler paused status
+
+Get scheduler paused status
 */
 func (a *Client) GetSchedulePaused(ctx context.Context, params *GetSchedulePausedParams) (*GetSchedulePausedOK, error) {
 
@@ -69,7 +75,9 @@ func (a *Client) GetSchedulePaused(ctx context.Context, params *GetSchedulePause
 }
 
 /*
-ListSchedules List schedules
+ListSchedules lists schedules
+
+List schedules
 */
 func (a *Client) ListSchedules(ctx context.Context, params *ListSchedulesParams) (*ListSchedulesOK, error) {
 

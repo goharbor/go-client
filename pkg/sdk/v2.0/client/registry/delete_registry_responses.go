@@ -134,7 +134,7 @@ func NewDeleteRegistryUnauthorized() *DeleteRegistryUnauthorized {
 /*
 DeleteRegistryUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteRegistryUnauthorized struct {
 
@@ -209,7 +209,7 @@ func NewDeleteRegistryForbidden() *DeleteRegistryForbidden {
 /*
 DeleteRegistryForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteRegistryForbidden struct {
 
@@ -284,7 +284,7 @@ func NewDeleteRegistryNotFound() *DeleteRegistryNotFound {
 /*
 DeleteRegistryNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type DeleteRegistryNotFound struct {
 
@@ -359,7 +359,7 @@ func NewDeleteRegistryPreconditionFailed() *DeleteRegistryPreconditionFailed {
 /*
 DeleteRegistryPreconditionFailed describes a response with status code 412, with default header values.
 
-Precondition failed
+Precondition failed. A dependency or policy check failed; inspect the `errors` array for the constraint that was violated.
 */
 type DeleteRegistryPreconditionFailed struct {
 
@@ -434,7 +434,7 @@ func NewDeleteRegistryInternalServerError() *DeleteRegistryInternalServerError {
 /*
 DeleteRegistryInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteRegistryInternalServerError struct {
 

@@ -140,7 +140,7 @@ func NewAddLabelBadRequest() *AddLabelBadRequest {
 /*
 AddLabelBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type AddLabelBadRequest struct {
 
@@ -215,7 +215,7 @@ func NewAddLabelUnauthorized() *AddLabelUnauthorized {
 /*
 AddLabelUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type AddLabelUnauthorized struct {
 
@@ -290,7 +290,7 @@ func NewAddLabelForbidden() *AddLabelForbidden {
 /*
 AddLabelForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type AddLabelForbidden struct {
 
@@ -365,7 +365,7 @@ func NewAddLabelNotFound() *AddLabelNotFound {
 /*
 AddLabelNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type AddLabelNotFound struct {
 
@@ -440,7 +440,7 @@ func NewAddLabelConflict() *AddLabelConflict {
 /*
 AddLabelConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type AddLabelConflict struct {
 
@@ -515,7 +515,7 @@ func NewAddLabelInternalServerError() *AddLabelInternalServerError {
 /*
 AddLabelInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type AddLabelInternalServerError struct {
 

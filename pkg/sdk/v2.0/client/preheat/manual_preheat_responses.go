@@ -145,7 +145,7 @@ func NewManualPreheatBadRequest() *ManualPreheatBadRequest {
 /*
 ManualPreheatBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ManualPreheatBadRequest struct {
 
@@ -220,7 +220,7 @@ func NewManualPreheatUnauthorized() *ManualPreheatUnauthorized {
 /*
 ManualPreheatUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ManualPreheatUnauthorized struct {
 
@@ -295,7 +295,7 @@ func NewManualPreheatForbidden() *ManualPreheatForbidden {
 /*
 ManualPreheatForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ManualPreheatForbidden struct {
 
@@ -370,7 +370,7 @@ func NewManualPreheatNotFound() *ManualPreheatNotFound {
 /*
 ManualPreheatNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ManualPreheatNotFound struct {
 
@@ -445,7 +445,7 @@ func NewManualPreheatInternalServerError() *ManualPreheatInternalServerError {
 /*
 ManualPreheatInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ManualPreheatInternalServerError struct {
 

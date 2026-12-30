@@ -123,7 +123,7 @@ func NewGetReplicationPolicyUnauthorized() *GetReplicationPolicyUnauthorized {
 /*
 GetReplicationPolicyUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetReplicationPolicyUnauthorized struct {
 
@@ -198,7 +198,7 @@ func NewGetReplicationPolicyForbidden() *GetReplicationPolicyForbidden {
 /*
 GetReplicationPolicyForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetReplicationPolicyForbidden struct {
 
@@ -273,7 +273,7 @@ func NewGetReplicationPolicyInternalServerError() *GetReplicationPolicyInternalS
 /*
 GetReplicationPolicyInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetReplicationPolicyInternalServerError struct {
 

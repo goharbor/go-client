@@ -22,6 +22,9 @@ type Permissions struct {
 	// The project level permissions
 	Project []*Permission `json:"project"`
 
+	// The role project level permissions
+	Role []*Permission `json:"role"`
+
 	// The system level permissions
 	System []*Permission `json:"system"`
 }
@@ -31,6 +34,10 @@ func (m *Permissions) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.validateProject(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateRole(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -60,6 +67,32 @@ func (m *Permissions) validateProject(formats strfmt.Registry) error {
 					return ve.ValidateName("project" + "." + strconv.Itoa(i))
 				} else if ce, ok := err.(*errors.CompositeError); ok {
 					return ce.ValidateName("project" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *Permissions) validateRole(formats strfmt.Registry) error {
+	if swag.IsZero(m.Role) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Role); i++ {
+		if swag.IsZero(m.Role[i]) { // not required
+			continue
+		}
+
+		if m.Role[i] != nil {
+			if err := m.Role[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("role" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("role" + "." + strconv.Itoa(i))
 				}
 				return err
 			}
@@ -104,6 +137,10 @@ func (m *Permissions) ContextValidate(ctx context.Context, formats strfmt.Regist
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateRole(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateSystem(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -124,6 +161,26 @@ func (m *Permissions) contextValidateProject(ctx context.Context, formats strfmt
 					return ve.ValidateName("project" + "." + strconv.Itoa(i))
 				} else if ce, ok := err.(*errors.CompositeError); ok {
 					return ce.ValidateName("project" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *Permissions) contextValidateRole(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.Role); i++ {
+
+		if m.Role[i] != nil {
+			if err := m.Role[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("role" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("role" + "." + strconv.Itoa(i))
 				}
 				return err
 			}

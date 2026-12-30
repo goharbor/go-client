@@ -35,6 +35,18 @@ func (o *ListAuditLogEventTypesReader) ReadResponse(response runtime.ClientRespo
 			return nil, err
 		}
 		return nil, result
+	case 403:
+		result := NewListAuditLogEventTypesForbidden()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 500:
+		result := NewListAuditLogEventTypesInternalServerError()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	default:
 		return nil, runtime.NewAPIError("response status code does not match any response statuses defined for this endpoint in the swagger spec", response, response.Code())
 	}
@@ -109,7 +121,7 @@ func NewListAuditLogEventTypesUnauthorized() *ListAuditLogEventTypesUnauthorized
 /*
 ListAuditLogEventTypesUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListAuditLogEventTypesUnauthorized struct {
 
@@ -158,6 +170,156 @@ func (o *ListAuditLogEventTypesUnauthorized) GetPayload() *models.Errors {
 }
 
 func (o *ListAuditLogEventTypesUnauthorized) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewListAuditLogEventTypesForbidden creates a ListAuditLogEventTypesForbidden with default headers values
+func NewListAuditLogEventTypesForbidden() *ListAuditLogEventTypesForbidden {
+	return &ListAuditLogEventTypesForbidden{}
+}
+
+/*
+ListAuditLogEventTypesForbidden describes a response with status code 403, with default header values.
+
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
+*/
+type ListAuditLogEventTypesForbidden struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this list audit log event types forbidden response has a 2xx status code
+func (o *ListAuditLogEventTypesForbidden) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this list audit log event types forbidden response has a 3xx status code
+func (o *ListAuditLogEventTypesForbidden) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this list audit log event types forbidden response has a 4xx status code
+func (o *ListAuditLogEventTypesForbidden) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this list audit log event types forbidden response has a 5xx status code
+func (o *ListAuditLogEventTypesForbidden) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this list audit log event types forbidden response a status code equal to that given
+func (o *ListAuditLogEventTypesForbidden) IsCode(code int) bool {
+	return code == 403
+}
+
+func (o *ListAuditLogEventTypesForbidden) Error() string {
+	return fmt.Sprintf("[GET /auditlog-exts/events][%d] listAuditLogEventTypesForbidden  %+v", 403, o.Payload)
+}
+
+func (o *ListAuditLogEventTypesForbidden) String() string {
+	return fmt.Sprintf("[GET /auditlog-exts/events][%d] listAuditLogEventTypesForbidden  %+v", 403, o.Payload)
+}
+
+func (o *ListAuditLogEventTypesForbidden) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *ListAuditLogEventTypesForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewListAuditLogEventTypesInternalServerError creates a ListAuditLogEventTypesInternalServerError with default headers values
+func NewListAuditLogEventTypesInternalServerError() *ListAuditLogEventTypesInternalServerError {
+	return &ListAuditLogEventTypesInternalServerError{}
+}
+
+/*
+ListAuditLogEventTypesInternalServerError describes a response with status code 500, with default header values.
+
+Internal server error. Inspect the `errors` array in the response body for details.
+*/
+type ListAuditLogEventTypesInternalServerError struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this list audit log event types internal server error response has a 2xx status code
+func (o *ListAuditLogEventTypesInternalServerError) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this list audit log event types internal server error response has a 3xx status code
+func (o *ListAuditLogEventTypesInternalServerError) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this list audit log event types internal server error response has a 4xx status code
+func (o *ListAuditLogEventTypesInternalServerError) IsClientError() bool {
+	return false
+}
+
+// IsServerError returns true when this list audit log event types internal server error response has a 5xx status code
+func (o *ListAuditLogEventTypesInternalServerError) IsServerError() bool {
+	return true
+}
+
+// IsCode returns true when this list audit log event types internal server error response a status code equal to that given
+func (o *ListAuditLogEventTypesInternalServerError) IsCode(code int) bool {
+	return code == 500
+}
+
+func (o *ListAuditLogEventTypesInternalServerError) Error() string {
+	return fmt.Sprintf("[GET /auditlog-exts/events][%d] listAuditLogEventTypesInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *ListAuditLogEventTypesInternalServerError) String() string {
+	return fmt.Sprintf("[GET /auditlog-exts/events][%d] listAuditLogEventTypesInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *ListAuditLogEventTypesInternalServerError) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *ListAuditLogEventTypesInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-Request-Id
 	hdrXRequestID := response.GetHeader("X-Request-Id")

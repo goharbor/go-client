@@ -55,6 +55,12 @@ func (o *ListArtifactsReader) ReadResponse(response runtime.ClientResponse, cons
 			return nil, err
 		}
 		return nil, result
+	case 422:
+		result := NewListArtifactsUnprocessableEntity()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewListArtifactsInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -162,7 +168,7 @@ func NewListArtifactsBadRequest() *ListArtifactsBadRequest {
 /*
 ListArtifactsBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListArtifactsBadRequest struct {
 
@@ -237,7 +243,7 @@ func NewListArtifactsUnauthorized() *ListArtifactsUnauthorized {
 /*
 ListArtifactsUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListArtifactsUnauthorized struct {
 
@@ -312,7 +318,7 @@ func NewListArtifactsForbidden() *ListArtifactsForbidden {
 /*
 ListArtifactsForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListArtifactsForbidden struct {
 
@@ -387,7 +393,7 @@ func NewListArtifactsNotFound() *ListArtifactsNotFound {
 /*
 ListArtifactsNotFound describes a response with status code 404, with default header values.
 
-Not found
+Repository or project not found.
 */
 type ListArtifactsNotFound struct {
 
@@ -454,6 +460,81 @@ func (o *ListArtifactsNotFound) readResponse(response runtime.ClientResponse, co
 	return nil
 }
 
+// NewListArtifactsUnprocessableEntity creates a ListArtifactsUnprocessableEntity with default headers values
+func NewListArtifactsUnprocessableEntity() *ListArtifactsUnprocessableEntity {
+	return &ListArtifactsUnprocessableEntity{}
+}
+
+/*
+ListArtifactsUnprocessableEntity describes a response with status code 422, with default header values.
+
+Unprocessable entity. The request was well-formed but could not be processed (for example, due to validation errors). Inspect the `errors` array in the response body for details.
+*/
+type ListArtifactsUnprocessableEntity struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this list artifacts unprocessable entity response has a 2xx status code
+func (o *ListArtifactsUnprocessableEntity) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this list artifacts unprocessable entity response has a 3xx status code
+func (o *ListArtifactsUnprocessableEntity) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this list artifacts unprocessable entity response has a 4xx status code
+func (o *ListArtifactsUnprocessableEntity) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this list artifacts unprocessable entity response has a 5xx status code
+func (o *ListArtifactsUnprocessableEntity) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this list artifacts unprocessable entity response a status code equal to that given
+func (o *ListArtifactsUnprocessableEntity) IsCode(code int) bool {
+	return code == 422
+}
+
+func (o *ListArtifactsUnprocessableEntity) Error() string {
+	return fmt.Sprintf("[GET /projects/{project_name}/repositories/{repository_name}/artifacts][%d] listArtifactsUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *ListArtifactsUnprocessableEntity) String() string {
+	return fmt.Sprintf("[GET /projects/{project_name}/repositories/{repository_name}/artifacts][%d] listArtifactsUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *ListArtifactsUnprocessableEntity) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *ListArtifactsUnprocessableEntity) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewListArtifactsInternalServerError creates a ListArtifactsInternalServerError with default headers values
 func NewListArtifactsInternalServerError() *ListArtifactsInternalServerError {
 	return &ListArtifactsInternalServerError{}
@@ -462,7 +543,7 @@ func NewListArtifactsInternalServerError() *ListArtifactsInternalServerError {
 /*
 ListArtifactsInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListArtifactsInternalServerError struct {
 

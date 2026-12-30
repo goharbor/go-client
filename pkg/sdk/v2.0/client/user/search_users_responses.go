@@ -144,7 +144,7 @@ func NewSearchUsersUnauthorized() *SearchUsersUnauthorized {
 /*
 SearchUsersUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type SearchUsersUnauthorized struct {
 
@@ -219,7 +219,7 @@ func NewSearchUsersInternalServerError() *SearchUsersInternalServerError {
 /*
 SearchUsersInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type SearchUsersInternalServerError struct {
 

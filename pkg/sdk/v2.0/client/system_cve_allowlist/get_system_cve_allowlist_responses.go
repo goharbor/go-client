@@ -117,7 +117,7 @@ func NewGetSystemCVEAllowlistUnauthorized() *GetSystemCVEAllowlistUnauthorized {
 /*
 GetSystemCVEAllowlistUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetSystemCVEAllowlistUnauthorized struct {
 
@@ -192,7 +192,7 @@ func NewGetSystemCVEAllowlistInternalServerError() *GetSystemCVEAllowlistInterna
 /*
 GetSystemCVEAllowlistInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetSystemCVEAllowlistInternalServerError struct {
 

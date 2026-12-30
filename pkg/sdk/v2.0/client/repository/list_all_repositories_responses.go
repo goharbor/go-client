@@ -144,7 +144,7 @@ func NewListAllRepositoriesBadRequest() *ListAllRepositoriesBadRequest {
 /*
 ListAllRepositoriesBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListAllRepositoriesBadRequest struct {
 
@@ -219,7 +219,7 @@ func NewListAllRepositoriesInternalServerError() *ListAllRepositoriesInternalSer
 /*
 ListAllRepositoriesInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListAllRepositoriesInternalServerError struct {
 

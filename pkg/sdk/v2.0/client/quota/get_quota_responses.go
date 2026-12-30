@@ -129,7 +129,7 @@ func NewGetQuotaUnauthorized() *GetQuotaUnauthorized {
 /*
 GetQuotaUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetQuotaUnauthorized struct {
 
@@ -204,7 +204,7 @@ func NewGetQuotaForbidden() *GetQuotaForbidden {
 /*
 GetQuotaForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetQuotaForbidden struct {
 
@@ -279,7 +279,7 @@ func NewGetQuotaNotFound() *GetQuotaNotFound {
 /*
 GetQuotaNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetQuotaNotFound struct {
 
@@ -354,7 +354,7 @@ func NewGetQuotaInternalServerError() *GetQuotaInternalServerError {
 /*
 GetQuotaInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetQuotaInternalServerError struct {
 

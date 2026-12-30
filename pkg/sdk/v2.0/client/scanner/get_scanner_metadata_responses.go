@@ -123,7 +123,7 @@ func NewGetScannerMetadataUnauthorized() *GetScannerMetadataUnauthorized {
 /*
 GetScannerMetadataUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetScannerMetadataUnauthorized struct {
 
@@ -198,7 +198,7 @@ func NewGetScannerMetadataForbidden() *GetScannerMetadataForbidden {
 /*
 GetScannerMetadataForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetScannerMetadataForbidden struct {
 
@@ -273,7 +273,7 @@ func NewGetScannerMetadataInternalServerError() *GetScannerMetadataInternalServe
 /*
 GetScannerMetadataInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetScannerMetadataInternalServerError struct {
 

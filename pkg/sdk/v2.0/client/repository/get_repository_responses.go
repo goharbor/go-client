@@ -135,7 +135,7 @@ func NewGetRepositoryBadRequest() *GetRepositoryBadRequest {
 /*
 GetRepositoryBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetRepositoryBadRequest struct {
 
@@ -210,7 +210,7 @@ func NewGetRepositoryUnauthorized() *GetRepositoryUnauthorized {
 /*
 GetRepositoryUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetRepositoryUnauthorized struct {
 
@@ -285,7 +285,7 @@ func NewGetRepositoryForbidden() *GetRepositoryForbidden {
 /*
 GetRepositoryForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetRepositoryForbidden struct {
 
@@ -360,7 +360,7 @@ func NewGetRepositoryNotFound() *GetRepositoryNotFound {
 /*
 GetRepositoryNotFound describes a response with status code 404, with default header values.
 
-Not found
+Repository not found. No repository with the specified name exists in this project.
 */
 type GetRepositoryNotFound struct {
 
@@ -435,7 +435,7 @@ func NewGetRepositoryInternalServerError() *GetRepositoryInternalServerError {
 /*
 GetRepositoryInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetRepositoryInternalServerError struct {
 

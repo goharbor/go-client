@@ -150,7 +150,7 @@ func NewListRobotBadRequest() *ListRobotBadRequest {
 /*
 ListRobotBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListRobotBadRequest struct {
 
@@ -225,7 +225,7 @@ func NewListRobotNotFound() *ListRobotNotFound {
 /*
 ListRobotNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ListRobotNotFound struct {
 
@@ -300,7 +300,7 @@ func NewListRobotInternalServerError() *ListRobotInternalServerError {
 /*
 ListRobotInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListRobotInternalServerError struct {
 

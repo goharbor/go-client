@@ -29,6 +29,12 @@ func (o *UpdateRegistryReader) ReadResponse(response runtime.ClientResponse, con
 			return nil, err
 		}
 		return result, nil
+	case 400:
+		result := NewUpdateRegistryBadRequest()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 401:
 		result := NewUpdateRegistryUnauthorized()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -126,6 +132,81 @@ func (o *UpdateRegistryOK) readResponse(response runtime.ClientResponse, consume
 	return nil
 }
 
+// NewUpdateRegistryBadRequest creates a UpdateRegistryBadRequest with default headers values
+func NewUpdateRegistryBadRequest() *UpdateRegistryBadRequest {
+	return &UpdateRegistryBadRequest{}
+}
+
+/*
+UpdateRegistryBadRequest describes a response with status code 400, with default header values.
+
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
+*/
+type UpdateRegistryBadRequest struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this update registry bad request response has a 2xx status code
+func (o *UpdateRegistryBadRequest) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this update registry bad request response has a 3xx status code
+func (o *UpdateRegistryBadRequest) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this update registry bad request response has a 4xx status code
+func (o *UpdateRegistryBadRequest) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this update registry bad request response has a 5xx status code
+func (o *UpdateRegistryBadRequest) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this update registry bad request response a status code equal to that given
+func (o *UpdateRegistryBadRequest) IsCode(code int) bool {
+	return code == 400
+}
+
+func (o *UpdateRegistryBadRequest) Error() string {
+	return fmt.Sprintf("[PUT /registries/{id}][%d] updateRegistryBadRequest  %+v", 400, o.Payload)
+}
+
+func (o *UpdateRegistryBadRequest) String() string {
+	return fmt.Sprintf("[PUT /registries/{id}][%d] updateRegistryBadRequest  %+v", 400, o.Payload)
+}
+
+func (o *UpdateRegistryBadRequest) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *UpdateRegistryBadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewUpdateRegistryUnauthorized creates a UpdateRegistryUnauthorized with default headers values
 func NewUpdateRegistryUnauthorized() *UpdateRegistryUnauthorized {
 	return &UpdateRegistryUnauthorized{}
@@ -134,7 +215,7 @@ func NewUpdateRegistryUnauthorized() *UpdateRegistryUnauthorized {
 /*
 UpdateRegistryUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type UpdateRegistryUnauthorized struct {
 
@@ -209,7 +290,7 @@ func NewUpdateRegistryForbidden() *UpdateRegistryForbidden {
 /*
 UpdateRegistryForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type UpdateRegistryForbidden struct {
 
@@ -284,7 +365,7 @@ func NewUpdateRegistryNotFound() *UpdateRegistryNotFound {
 /*
 UpdateRegistryNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type UpdateRegistryNotFound struct {
 
@@ -359,7 +440,7 @@ func NewUpdateRegistryConflict() *UpdateRegistryConflict {
 /*
 UpdateRegistryConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type UpdateRegistryConflict struct {
 
@@ -434,7 +515,7 @@ func NewUpdateRegistryInternalServerError() *UpdateRegistryInternalServerError {
 /*
 UpdateRegistryInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type UpdateRegistryInternalServerError struct {
 

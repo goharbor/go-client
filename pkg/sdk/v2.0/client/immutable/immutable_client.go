@@ -24,7 +24,9 @@ type API interface {
 	*/
 	CreateImmuRule(ctx context.Context, params *CreateImmuRuleParams) (*CreateImmuRuleCreated, error)
 	/*
-	   DeleteImmuRule deletes the immutable tag rule*/
+	   DeleteImmuRule deletes the immutable tag rule
+
+	   Delete the specified immutable tag rule from the project. Returns 404 if the project or rule is not found.*/
 	DeleteImmuRule(ctx context.Context, params *DeleteImmuRuleParams) (*DeleteImmuRuleOK, error)
 	/*
 	   ListImmuRules lists all immutable tag rules of current project
@@ -33,7 +35,9 @@ type API interface {
 	*/
 	ListImmuRules(ctx context.Context, params *ListImmuRulesParams) (*ListImmuRulesOK, error)
 	/*
-	   UpdateImmuRule updates the immutable tag rule or enable or disable the rule*/
+	   UpdateImmuRule updates the immutable tag rule or enable or disable the rule
+
+	   Update or toggle the specified immutable tag rule within the project. Returns 404 if the project or rule is not found.*/
 	UpdateImmuRule(ctx context.Context, params *UpdateImmuRuleParams) (*UpdateImmuRuleOK, error)
 }
 
@@ -84,6 +88,8 @@ func (a *Client) CreateImmuRule(ctx context.Context, params *CreateImmuRuleParam
 
 /*
 DeleteImmuRule deletes the immutable tag rule
+
+Delete the specified immutable tag rule from the project. Returns 404 if the project or rule is not found.
 */
 func (a *Client) DeleteImmuRule(ctx context.Context, params *DeleteImmuRuleParams) (*DeleteImmuRuleOK, error) {
 
@@ -136,6 +142,8 @@ func (a *Client) ListImmuRules(ctx context.Context, params *ListImmuRulesParams)
 
 /*
 UpdateImmuRule updates the immutable tag rule or enable or disable the rule
+
+Update or toggle the specified immutable tag rule within the project. Returns 404 if the project or rule is not found.
 */
 func (a *Client) UpdateImmuRule(ctx context.Context, params *UpdateImmuRuleParams) (*UpdateImmuRuleOK, error) {
 

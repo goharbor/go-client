@@ -134,7 +134,7 @@ func NewUpdateLabelBadRequest() *UpdateLabelBadRequest {
 /*
 UpdateLabelBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type UpdateLabelBadRequest struct {
 
@@ -209,7 +209,7 @@ func NewUpdateLabelUnauthorized() *UpdateLabelUnauthorized {
 /*
 UpdateLabelUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type UpdateLabelUnauthorized struct {
 
@@ -284,7 +284,7 @@ func NewUpdateLabelNotFound() *UpdateLabelNotFound {
 /*
 UpdateLabelNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type UpdateLabelNotFound struct {
 
@@ -359,7 +359,7 @@ func NewUpdateLabelConflict() *UpdateLabelConflict {
 /*
 UpdateLabelConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type UpdateLabelConflict struct {
 
@@ -434,7 +434,7 @@ func NewUpdateLabelInternalServerError() *UpdateLabelInternalServerError {
 /*
 UpdateLabelInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type UpdateLabelInternalServerError struct {
 

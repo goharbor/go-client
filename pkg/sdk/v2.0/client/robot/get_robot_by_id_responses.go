@@ -129,7 +129,7 @@ func NewGetRobotByIDUnauthorized() *GetRobotByIDUnauthorized {
 /*
 GetRobotByIDUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetRobotByIDUnauthorized struct {
 
@@ -204,7 +204,7 @@ func NewGetRobotByIDForbidden() *GetRobotByIDForbidden {
 /*
 GetRobotByIDForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetRobotByIDForbidden struct {
 
@@ -279,7 +279,7 @@ func NewGetRobotByIDNotFound() *GetRobotByIDNotFound {
 /*
 GetRobotByIDNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetRobotByIDNotFound struct {
 
@@ -354,7 +354,7 @@ func NewGetRobotByIDInternalServerError() *GetRobotByIDInternalServerError {
 /*
 GetRobotByIDInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetRobotByIDInternalServerError struct {
 

@@ -7,9 +7,12 @@ package configure
 
 import (
 	"fmt"
+	"io"
 
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
+
+	"github.com/goharbor/go-client/pkg/sdk/v2.0/models"
 )
 
 // UpdateConfigurationsReader is a Reader for the UpdateConfigurations structure.
@@ -26,6 +29,12 @@ func (o *UpdateConfigurationsReader) ReadResponse(response runtime.ClientRespons
 			return nil, err
 		}
 		return result, nil
+	case 400:
+		result := NewUpdateConfigurationsBadRequest()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 401:
 		result := NewUpdateConfigurationsUnauthorized()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -34,6 +43,12 @@ func (o *UpdateConfigurationsReader) ReadResponse(response runtime.ClientRespons
 		return nil, result
 	case 403:
 		result := NewUpdateConfigurationsForbidden()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 422:
+		result := NewUpdateConfigurationsUnprocessableEntity()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -100,6 +115,81 @@ func (o *UpdateConfigurationsOK) readResponse(response runtime.ClientResponse, c
 	return nil
 }
 
+// NewUpdateConfigurationsBadRequest creates a UpdateConfigurationsBadRequest with default headers values
+func NewUpdateConfigurationsBadRequest() *UpdateConfigurationsBadRequest {
+	return &UpdateConfigurationsBadRequest{}
+}
+
+/*
+UpdateConfigurationsBadRequest describes a response with status code 400, with default header values.
+
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
+*/
+type UpdateConfigurationsBadRequest struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this update configurations bad request response has a 2xx status code
+func (o *UpdateConfigurationsBadRequest) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this update configurations bad request response has a 3xx status code
+func (o *UpdateConfigurationsBadRequest) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this update configurations bad request response has a 4xx status code
+func (o *UpdateConfigurationsBadRequest) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this update configurations bad request response has a 5xx status code
+func (o *UpdateConfigurationsBadRequest) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this update configurations bad request response a status code equal to that given
+func (o *UpdateConfigurationsBadRequest) IsCode(code int) bool {
+	return code == 400
+}
+
+func (o *UpdateConfigurationsBadRequest) Error() string {
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsBadRequest  %+v", 400, o.Payload)
+}
+
+func (o *UpdateConfigurationsBadRequest) String() string {
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsBadRequest  %+v", 400, o.Payload)
+}
+
+func (o *UpdateConfigurationsBadRequest) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *UpdateConfigurationsBadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewUpdateConfigurationsUnauthorized creates a UpdateConfigurationsUnauthorized with default headers values
 func NewUpdateConfigurationsUnauthorized() *UpdateConfigurationsUnauthorized {
 	return &UpdateConfigurationsUnauthorized{}
@@ -108,9 +198,15 @@ func NewUpdateConfigurationsUnauthorized() *UpdateConfigurationsUnauthorized {
 /*
 UpdateConfigurationsUnauthorized describes a response with status code 401, with default header values.
 
-User need to log in first.
+Unauthorized. Authentication is required to access this resource.
 */
 type UpdateConfigurationsUnauthorized struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this update configurations unauthorized response has a 2xx status code
@@ -139,14 +235,32 @@ func (o *UpdateConfigurationsUnauthorized) IsCode(code int) bool {
 }
 
 func (o *UpdateConfigurationsUnauthorized) Error() string {
-	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsUnauthorized ", 401)
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsUnauthorized  %+v", 401, o.Payload)
 }
 
 func (o *UpdateConfigurationsUnauthorized) String() string {
-	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsUnauthorized ", 401)
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *UpdateConfigurationsUnauthorized) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *UpdateConfigurationsUnauthorized) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }
@@ -159,9 +273,15 @@ func NewUpdateConfigurationsForbidden() *UpdateConfigurationsForbidden {
 /*
 UpdateConfigurationsForbidden describes a response with status code 403, with default header values.
 
-User does not have permission of admin role.
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type UpdateConfigurationsForbidden struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this update configurations forbidden response has a 2xx status code
@@ -190,14 +310,107 @@ func (o *UpdateConfigurationsForbidden) IsCode(code int) bool {
 }
 
 func (o *UpdateConfigurationsForbidden) Error() string {
-	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsForbidden ", 403)
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsForbidden  %+v", 403, o.Payload)
 }
 
 func (o *UpdateConfigurationsForbidden) String() string {
-	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsForbidden ", 403)
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsForbidden  %+v", 403, o.Payload)
+}
+
+func (o *UpdateConfigurationsForbidden) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *UpdateConfigurationsForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewUpdateConfigurationsUnprocessableEntity creates a UpdateConfigurationsUnprocessableEntity with default headers values
+func NewUpdateConfigurationsUnprocessableEntity() *UpdateConfigurationsUnprocessableEntity {
+	return &UpdateConfigurationsUnprocessableEntity{}
+}
+
+/*
+UpdateConfigurationsUnprocessableEntity describes a response with status code 422, with default header values.
+
+Unprocessable entity. The request was well-formed but could not be processed (for example, due to validation errors). Inspect the `errors` array in the response body for details.
+*/
+type UpdateConfigurationsUnprocessableEntity struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this update configurations unprocessable entity response has a 2xx status code
+func (o *UpdateConfigurationsUnprocessableEntity) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this update configurations unprocessable entity response has a 3xx status code
+func (o *UpdateConfigurationsUnprocessableEntity) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this update configurations unprocessable entity response has a 4xx status code
+func (o *UpdateConfigurationsUnprocessableEntity) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this update configurations unprocessable entity response has a 5xx status code
+func (o *UpdateConfigurationsUnprocessableEntity) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this update configurations unprocessable entity response a status code equal to that given
+func (o *UpdateConfigurationsUnprocessableEntity) IsCode(code int) bool {
+	return code == 422
+}
+
+func (o *UpdateConfigurationsUnprocessableEntity) Error() string {
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *UpdateConfigurationsUnprocessableEntity) String() string {
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *UpdateConfigurationsUnprocessableEntity) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *UpdateConfigurationsUnprocessableEntity) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }
@@ -210,9 +423,15 @@ func NewUpdateConfigurationsInternalServerError() *UpdateConfigurationsInternalS
 /*
 UpdateConfigurationsInternalServerError describes a response with status code 500, with default header values.
 
-Unexpected internal errors.
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type UpdateConfigurationsInternalServerError struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this update configurations internal server error response has a 2xx status code
@@ -241,14 +460,32 @@ func (o *UpdateConfigurationsInternalServerError) IsCode(code int) bool {
 }
 
 func (o *UpdateConfigurationsInternalServerError) Error() string {
-	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsInternalServerError ", 500)
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *UpdateConfigurationsInternalServerError) String() string {
-	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsInternalServerError ", 500)
+	return fmt.Sprintf("[PUT /configurations][%d] updateConfigurationsInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *UpdateConfigurationsInternalServerError) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *UpdateConfigurationsInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }

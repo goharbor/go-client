@@ -125,6 +125,12 @@ type GetArtifactParams struct {
 	*/
 	WithImmutableStatus *bool
 
+	/* WithInheritedAccessory.
+
+	   Specify whether the accessories of the parent OCI index(es) referencing the artifact are included, in the separate inherited_accessories field. Off by default because it costs an extra reference lookup per artifact.
+	*/
+	WithInheritedAccessory *bool
+
 	/* WithLabel.
 
 	   Specify whether the labels are inclued inside the returning artifacts
@@ -185,6 +191,8 @@ func (o *GetArtifactParams) SetDefaults() {
 
 		withImmutableStatusDefault = bool(false)
 
+		withInheritedAccessoryDefault = bool(false)
+
 		withLabelDefault = bool(false)
 
 		withSbomOverviewDefault = bool(false)
@@ -202,6 +210,7 @@ func (o *GetArtifactParams) SetDefaults() {
 		PageSize:               &pageSizeDefault,
 		WithAccessory:          &withAccessoryDefault,
 		WithImmutableStatus:    &withImmutableStatusDefault,
+		WithInheritedAccessory: &withInheritedAccessoryDefault,
 		WithLabel:              &withLabelDefault,
 		WithSbomOverview:       &withSbomOverviewDefault,
 		WithScanOverview:       &withScanOverviewDefault,
@@ -345,6 +354,17 @@ func (o *GetArtifactParams) WithWithImmutableStatus(withImmutableStatus *bool) *
 // SetWithImmutableStatus adds the withImmutableStatus to the get artifact params
 func (o *GetArtifactParams) SetWithImmutableStatus(withImmutableStatus *bool) {
 	o.WithImmutableStatus = withImmutableStatus
+}
+
+// WithWithInheritedAccessory adds the withInheritedAccessory to the get artifact params
+func (o *GetArtifactParams) WithWithInheritedAccessory(withInheritedAccessory *bool) *GetArtifactParams {
+	o.SetWithInheritedAccessory(withInheritedAccessory)
+	return o
+}
+
+// SetWithInheritedAccessory adds the withInheritedAccessory to the get artifact params
+func (o *GetArtifactParams) SetWithInheritedAccessory(withInheritedAccessory *bool) {
+	o.WithInheritedAccessory = withInheritedAccessory
 }
 
 // WithWithLabel adds the withLabel to the get artifact params
@@ -504,6 +524,23 @@ func (o *GetArtifactParams) WriteToRequest(r runtime.ClientRequest, reg strfmt.R
 		if qWithImmutableStatus != "" {
 
 			if err := r.SetQueryParam("with_immutable_status", qWithImmutableStatus); err != nil {
+				return err
+			}
+		}
+	}
+
+	if o.WithInheritedAccessory != nil {
+
+		// query param with_inherited_accessory
+		var qrWithInheritedAccessory bool
+
+		if o.WithInheritedAccessory != nil {
+			qrWithInheritedAccessory = *o.WithInheritedAccessory
+		}
+		qWithInheritedAccessory := swag.FormatBool(qrWithInheritedAccessory)
+		if qWithInheritedAccessory != "" {
+
+			if err := r.SetQueryParam("with_inherited_accessory", qWithInheritedAccessory); err != nil {
 				return err
 			}
 		}

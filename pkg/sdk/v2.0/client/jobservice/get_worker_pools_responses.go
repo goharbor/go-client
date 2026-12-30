@@ -121,7 +121,7 @@ func NewGetWorkerPoolsUnauthorized() *GetWorkerPoolsUnauthorized {
 /*
 GetWorkerPoolsUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetWorkerPoolsUnauthorized struct {
 
@@ -196,7 +196,7 @@ func NewGetWorkerPoolsForbidden() *GetWorkerPoolsForbidden {
 /*
 GetWorkerPoolsForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetWorkerPoolsForbidden struct {
 
@@ -271,7 +271,7 @@ func NewGetWorkerPoolsInternalServerError() *GetWorkerPoolsInternalServerError {
 /*
 GetWorkerPoolsInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetWorkerPoolsInternalServerError struct {
 

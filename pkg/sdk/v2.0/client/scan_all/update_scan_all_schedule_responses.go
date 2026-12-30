@@ -134,7 +134,7 @@ func NewUpdateScanAllScheduleBadRequest() *UpdateScanAllScheduleBadRequest {
 /*
 UpdateScanAllScheduleBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type UpdateScanAllScheduleBadRequest struct {
 
@@ -209,7 +209,7 @@ func NewUpdateScanAllScheduleUnauthorized() *UpdateScanAllScheduleUnauthorized {
 /*
 UpdateScanAllScheduleUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type UpdateScanAllScheduleUnauthorized struct {
 
@@ -284,7 +284,7 @@ func NewUpdateScanAllScheduleForbidden() *UpdateScanAllScheduleForbidden {
 /*
 UpdateScanAllScheduleForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type UpdateScanAllScheduleForbidden struct {
 
@@ -359,7 +359,7 @@ func NewUpdateScanAllSchedulePreconditionFailed() *UpdateScanAllSchedulePrecondi
 /*
 UpdateScanAllSchedulePreconditionFailed describes a response with status code 412, with default header values.
 
-Precondition failed
+Precondition failed. A dependency or policy check failed; inspect the `errors` array for the constraint that was violated.
 */
 type UpdateScanAllSchedulePreconditionFailed struct {
 
@@ -434,7 +434,7 @@ func NewUpdateScanAllScheduleInternalServerError() *UpdateScanAllScheduleInterna
 /*
 UpdateScanAllScheduleInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type UpdateScanAllScheduleInternalServerError struct {
 

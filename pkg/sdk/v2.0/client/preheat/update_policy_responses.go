@@ -140,7 +140,7 @@ func NewUpdatePolicyBadRequest() *UpdatePolicyBadRequest {
 /*
 UpdatePolicyBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type UpdatePolicyBadRequest struct {
 
@@ -215,7 +215,7 @@ func NewUpdatePolicyUnauthorized() *UpdatePolicyUnauthorized {
 /*
 UpdatePolicyUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type UpdatePolicyUnauthorized struct {
 
@@ -290,7 +290,7 @@ func NewUpdatePolicyForbidden() *UpdatePolicyForbidden {
 /*
 UpdatePolicyForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type UpdatePolicyForbidden struct {
 
@@ -365,7 +365,7 @@ func NewUpdatePolicyNotFound() *UpdatePolicyNotFound {
 /*
 UpdatePolicyNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type UpdatePolicyNotFound struct {
 
@@ -440,7 +440,7 @@ func NewUpdatePolicyConflict() *UpdatePolicyConflict {
 /*
 UpdatePolicyConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type UpdatePolicyConflict struct {
 
@@ -515,7 +515,7 @@ func NewUpdatePolicyInternalServerError() *UpdatePolicyInternalServerError {
 /*
 UpdatePolicyInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type UpdatePolicyInternalServerError struct {
 

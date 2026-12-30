@@ -129,7 +129,7 @@ func NewGetLatestScheduledScanAllMetricsUnauthorized() *GetLatestScheduledScanAl
 /*
 GetLatestScheduledScanAllMetricsUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetLatestScheduledScanAllMetricsUnauthorized struct {
 
@@ -204,7 +204,7 @@ func NewGetLatestScheduledScanAllMetricsForbidden() *GetLatestScheduledScanAllMe
 /*
 GetLatestScheduledScanAllMetricsForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetLatestScheduledScanAllMetricsForbidden struct {
 
@@ -279,7 +279,7 @@ func NewGetLatestScheduledScanAllMetricsPreconditionFailed() *GetLatestScheduled
 /*
 GetLatestScheduledScanAllMetricsPreconditionFailed describes a response with status code 412, with default header values.
 
-Precondition failed
+Precondition failed. A dependency or policy check failed; inspect the `errors` array for the constraint that was violated.
 */
 type GetLatestScheduledScanAllMetricsPreconditionFailed struct {
 
@@ -354,7 +354,7 @@ func NewGetLatestScheduledScanAllMetricsInternalServerError() *GetLatestSchedule
 /*
 GetLatestScheduledScanAllMetricsInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetLatestScheduledScanAllMetricsInternalServerError struct {
 

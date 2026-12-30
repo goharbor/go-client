@@ -47,6 +47,12 @@ func (o *DeleteImmuRuleReader) ReadResponse(response runtime.ClientResponse, con
 			return nil, err
 		}
 		return nil, result
+	case 404:
+		result := NewDeleteImmuRuleNotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewDeleteImmuRuleInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -128,7 +134,7 @@ func NewDeleteImmuRuleBadRequest() *DeleteImmuRuleBadRequest {
 /*
 DeleteImmuRuleBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type DeleteImmuRuleBadRequest struct {
 
@@ -203,7 +209,7 @@ func NewDeleteImmuRuleUnauthorized() *DeleteImmuRuleUnauthorized {
 /*
 DeleteImmuRuleUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteImmuRuleUnauthorized struct {
 
@@ -278,7 +284,7 @@ func NewDeleteImmuRuleForbidden() *DeleteImmuRuleForbidden {
 /*
 DeleteImmuRuleForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteImmuRuleForbidden struct {
 
@@ -345,6 +351,81 @@ func (o *DeleteImmuRuleForbidden) readResponse(response runtime.ClientResponse, 
 	return nil
 }
 
+// NewDeleteImmuRuleNotFound creates a DeleteImmuRuleNotFound with default headers values
+func NewDeleteImmuRuleNotFound() *DeleteImmuRuleNotFound {
+	return &DeleteImmuRuleNotFound{}
+}
+
+/*
+DeleteImmuRuleNotFound describes a response with status code 404, with default header values.
+
+Not found. The requested resource does not exist.
+*/
+type DeleteImmuRuleNotFound struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this delete immu rule not found response has a 2xx status code
+func (o *DeleteImmuRuleNotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this delete immu rule not found response has a 3xx status code
+func (o *DeleteImmuRuleNotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this delete immu rule not found response has a 4xx status code
+func (o *DeleteImmuRuleNotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this delete immu rule not found response has a 5xx status code
+func (o *DeleteImmuRuleNotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this delete immu rule not found response a status code equal to that given
+func (o *DeleteImmuRuleNotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+func (o *DeleteImmuRuleNotFound) Error() string {
+	return fmt.Sprintf("[DELETE /projects/{project_name_or_id}/immutabletagrules/{immutable_rule_id}][%d] deleteImmuRuleNotFound  %+v", 404, o.Payload)
+}
+
+func (o *DeleteImmuRuleNotFound) String() string {
+	return fmt.Sprintf("[DELETE /projects/{project_name_or_id}/immutabletagrules/{immutable_rule_id}][%d] deleteImmuRuleNotFound  %+v", 404, o.Payload)
+}
+
+func (o *DeleteImmuRuleNotFound) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *DeleteImmuRuleNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewDeleteImmuRuleInternalServerError creates a DeleteImmuRuleInternalServerError with default headers values
 func NewDeleteImmuRuleInternalServerError() *DeleteImmuRuleInternalServerError {
 	return &DeleteImmuRuleInternalServerError{}
@@ -353,7 +434,7 @@ func NewDeleteImmuRuleInternalServerError() *DeleteImmuRuleInternalServerError {
 /*
 DeleteImmuRuleInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteImmuRuleInternalServerError struct {
 

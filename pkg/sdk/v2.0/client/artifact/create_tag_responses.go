@@ -157,7 +157,7 @@ func NewCreateTagBadRequest() *CreateTagBadRequest {
 /*
 CreateTagBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreateTagBadRequest struct {
 
@@ -232,7 +232,7 @@ func NewCreateTagUnauthorized() *CreateTagUnauthorized {
 /*
 CreateTagUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreateTagUnauthorized struct {
 
@@ -307,7 +307,7 @@ func NewCreateTagForbidden() *CreateTagForbidden {
 /*
 CreateTagForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CreateTagForbidden struct {
 
@@ -382,7 +382,7 @@ func NewCreateTagNotFound() *CreateTagNotFound {
 /*
 CreateTagNotFound describes a response with status code 404, with default header values.
 
-Not found
+The artifact specified by the reference does not exist.
 */
 type CreateTagNotFound struct {
 
@@ -457,7 +457,7 @@ func NewCreateTagMethodNotAllowed() *CreateTagMethodNotAllowed {
 /*
 CreateTagMethodNotAllowed describes a response with status code 405, with default header values.
 
-Method not allowed
+Method not allowed.
 */
 type CreateTagMethodNotAllowed struct {
 
@@ -532,7 +532,7 @@ func NewCreateTagConflict() *CreateTagConflict {
 /*
 CreateTagConflict describes a response with status code 409, with default header values.
 
-Conflict
+A tag with this name already exists on the artifact.
 */
 type CreateTagConflict struct {
 
@@ -607,7 +607,7 @@ func NewCreateTagInternalServerError() *CreateTagInternalServerError {
 /*
 CreateTagInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreateTagInternalServerError struct {
 

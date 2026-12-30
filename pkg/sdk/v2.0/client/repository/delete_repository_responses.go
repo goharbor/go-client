@@ -53,6 +53,12 @@ func (o *DeleteRepositoryReader) ReadResponse(response runtime.ClientResponse, c
 			return nil, err
 		}
 		return nil, result
+	case 412:
+		result := NewDeleteRepositoryPreconditionFailed()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewDeleteRepositoryInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -134,7 +140,7 @@ func NewDeleteRepositoryBadRequest() *DeleteRepositoryBadRequest {
 /*
 DeleteRepositoryBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type DeleteRepositoryBadRequest struct {
 
@@ -209,7 +215,7 @@ func NewDeleteRepositoryUnauthorized() *DeleteRepositoryUnauthorized {
 /*
 DeleteRepositoryUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteRepositoryUnauthorized struct {
 
@@ -284,7 +290,7 @@ func NewDeleteRepositoryForbidden() *DeleteRepositoryForbidden {
 /*
 DeleteRepositoryForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteRepositoryForbidden struct {
 
@@ -359,7 +365,7 @@ func NewDeleteRepositoryNotFound() *DeleteRepositoryNotFound {
 /*
 DeleteRepositoryNotFound describes a response with status code 404, with default header values.
 
-Not found
+Repository not found. No repository with the specified name exists in this project.
 */
 type DeleteRepositoryNotFound struct {
 
@@ -426,6 +432,81 @@ func (o *DeleteRepositoryNotFound) readResponse(response runtime.ClientResponse,
 	return nil
 }
 
+// NewDeleteRepositoryPreconditionFailed creates a DeleteRepositoryPreconditionFailed with default headers values
+func NewDeleteRepositoryPreconditionFailed() *DeleteRepositoryPreconditionFailed {
+	return &DeleteRepositoryPreconditionFailed{}
+}
+
+/*
+DeleteRepositoryPreconditionFailed describes a response with status code 412, with default header values.
+
+Precondition failed. The repository contains images protected by an immutable tag rule and cannot be deleted.
+*/
+type DeleteRepositoryPreconditionFailed struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this delete repository precondition failed response has a 2xx status code
+func (o *DeleteRepositoryPreconditionFailed) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this delete repository precondition failed response has a 3xx status code
+func (o *DeleteRepositoryPreconditionFailed) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this delete repository precondition failed response has a 4xx status code
+func (o *DeleteRepositoryPreconditionFailed) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this delete repository precondition failed response has a 5xx status code
+func (o *DeleteRepositoryPreconditionFailed) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this delete repository precondition failed response a status code equal to that given
+func (o *DeleteRepositoryPreconditionFailed) IsCode(code int) bool {
+	return code == 412
+}
+
+func (o *DeleteRepositoryPreconditionFailed) Error() string {
+	return fmt.Sprintf("[DELETE /projects/{project_name}/repositories/{repository_name}][%d] deleteRepositoryPreconditionFailed  %+v", 412, o.Payload)
+}
+
+func (o *DeleteRepositoryPreconditionFailed) String() string {
+	return fmt.Sprintf("[DELETE /projects/{project_name}/repositories/{repository_name}][%d] deleteRepositoryPreconditionFailed  %+v", 412, o.Payload)
+}
+
+func (o *DeleteRepositoryPreconditionFailed) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *DeleteRepositoryPreconditionFailed) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewDeleteRepositoryInternalServerError creates a DeleteRepositoryInternalServerError with default headers values
 func NewDeleteRepositoryInternalServerError() *DeleteRepositoryInternalServerError {
 	return &DeleteRepositoryInternalServerError{}
@@ -434,7 +515,7 @@ func NewDeleteRepositoryInternalServerError() *DeleteRepositoryInternalServerErr
 /*
 DeleteRepositoryInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteRepositoryInternalServerError struct {
 

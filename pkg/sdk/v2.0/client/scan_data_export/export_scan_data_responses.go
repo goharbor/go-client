@@ -147,7 +147,7 @@ func NewExportScanDataBadRequest() *ExportScanDataBadRequest {
 /*
 ExportScanDataBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ExportScanDataBadRequest struct {
 
@@ -222,7 +222,7 @@ func NewExportScanDataUnauthorized() *ExportScanDataUnauthorized {
 /*
 ExportScanDataUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ExportScanDataUnauthorized struct {
 
@@ -297,7 +297,7 @@ func NewExportScanDataForbidden() *ExportScanDataForbidden {
 /*
 ExportScanDataForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ExportScanDataForbidden struct {
 
@@ -372,7 +372,7 @@ func NewExportScanDataNotFound() *ExportScanDataNotFound {
 /*
 ExportScanDataNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ExportScanDataNotFound struct {
 
@@ -447,7 +447,7 @@ func NewExportScanDataMethodNotAllowed() *ExportScanDataMethodNotAllowed {
 /*
 ExportScanDataMethodNotAllowed describes a response with status code 405, with default header values.
 
-Method not allowed
+Method not allowed.
 */
 type ExportScanDataMethodNotAllowed struct {
 
@@ -522,7 +522,7 @@ func NewExportScanDataConflict() *ExportScanDataConflict {
 /*
 ExportScanDataConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type ExportScanDataConflict struct {
 
@@ -597,7 +597,7 @@ func NewExportScanDataInternalServerError() *ExportScanDataInternalServerError {
 /*
 ExportScanDataInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ExportScanDataInternalServerError struct {
 

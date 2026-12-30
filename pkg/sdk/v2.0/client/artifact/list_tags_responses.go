@@ -55,6 +55,12 @@ func (o *ListTagsReader) ReadResponse(response runtime.ClientResponse, consumer 
 			return nil, err
 		}
 		return nil, result
+	case 422:
+		result := NewListTagsUnprocessableEntity()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 500:
 		result := NewListTagsInternalServerError()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -162,7 +168,7 @@ func NewListTagsBadRequest() *ListTagsBadRequest {
 /*
 ListTagsBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListTagsBadRequest struct {
 
@@ -237,7 +243,7 @@ func NewListTagsUnauthorized() *ListTagsUnauthorized {
 /*
 ListTagsUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListTagsUnauthorized struct {
 
@@ -312,7 +318,7 @@ func NewListTagsForbidden() *ListTagsForbidden {
 /*
 ListTagsForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListTagsForbidden struct {
 
@@ -387,7 +393,7 @@ func NewListTagsNotFound() *ListTagsNotFound {
 /*
 ListTagsNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ListTagsNotFound struct {
 
@@ -454,6 +460,81 @@ func (o *ListTagsNotFound) readResponse(response runtime.ClientResponse, consume
 	return nil
 }
 
+// NewListTagsUnprocessableEntity creates a ListTagsUnprocessableEntity with default headers values
+func NewListTagsUnprocessableEntity() *ListTagsUnprocessableEntity {
+	return &ListTagsUnprocessableEntity{}
+}
+
+/*
+ListTagsUnprocessableEntity describes a response with status code 422, with default header values.
+
+Unprocessable entity. The request was well-formed but could not be processed (for example, due to validation errors). Inspect the `errors` array in the response body for details.
+*/
+type ListTagsUnprocessableEntity struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
+}
+
+// IsSuccess returns true when this list tags unprocessable entity response has a 2xx status code
+func (o *ListTagsUnprocessableEntity) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this list tags unprocessable entity response has a 3xx status code
+func (o *ListTagsUnprocessableEntity) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this list tags unprocessable entity response has a 4xx status code
+func (o *ListTagsUnprocessableEntity) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this list tags unprocessable entity response has a 5xx status code
+func (o *ListTagsUnprocessableEntity) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this list tags unprocessable entity response a status code equal to that given
+func (o *ListTagsUnprocessableEntity) IsCode(code int) bool {
+	return code == 422
+}
+
+func (o *ListTagsUnprocessableEntity) Error() string {
+	return fmt.Sprintf("[GET /projects/{project_name}/repositories/{repository_name}/artifacts/{reference}/tags][%d] listTagsUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *ListTagsUnprocessableEntity) String() string {
+	return fmt.Sprintf("[GET /projects/{project_name}/repositories/{repository_name}/artifacts/{reference}/tags][%d] listTagsUnprocessableEntity  %+v", 422, o.Payload)
+}
+
+func (o *ListTagsUnprocessableEntity) GetPayload() *models.Errors {
+	return o.Payload
+}
+
+func (o *ListTagsUnprocessableEntity) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewListTagsInternalServerError creates a ListTagsInternalServerError with default headers values
 func NewListTagsInternalServerError() *ListTagsInternalServerError {
 	return &ListTagsInternalServerError{}
@@ -462,7 +543,7 @@ func NewListTagsInternalServerError() *ListTagsInternalServerError {
 /*
 ListTagsInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListTagsInternalServerError struct {
 

@@ -162,7 +162,7 @@ func NewListTasksOfWebhookExecutionBadRequest() *ListTasksOfWebhookExecutionBadR
 /*
 ListTasksOfWebhookExecutionBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListTasksOfWebhookExecutionBadRequest struct {
 
@@ -237,7 +237,7 @@ func NewListTasksOfWebhookExecutionUnauthorized() *ListTasksOfWebhookExecutionUn
 /*
 ListTasksOfWebhookExecutionUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListTasksOfWebhookExecutionUnauthorized struct {
 
@@ -312,7 +312,7 @@ func NewListTasksOfWebhookExecutionForbidden() *ListTasksOfWebhookExecutionForbi
 /*
 ListTasksOfWebhookExecutionForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListTasksOfWebhookExecutionForbidden struct {
 
@@ -387,7 +387,7 @@ func NewListTasksOfWebhookExecutionNotFound() *ListTasksOfWebhookExecutionNotFou
 /*
 ListTasksOfWebhookExecutionNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ListTasksOfWebhookExecutionNotFound struct {
 
@@ -462,7 +462,7 @@ func NewListTasksOfWebhookExecutionInternalServerError() *ListTasksOfWebhookExec
 /*
 ListTasksOfWebhookExecutionInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListTasksOfWebhookExecutionInternalServerError struct {
 

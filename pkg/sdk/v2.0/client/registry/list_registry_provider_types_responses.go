@@ -121,7 +121,7 @@ func NewListRegistryProviderTypesUnauthorized() *ListRegistryProviderTypesUnauth
 /*
 ListRegistryProviderTypesUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListRegistryProviderTypesUnauthorized struct {
 
@@ -196,7 +196,7 @@ func NewListRegistryProviderTypesForbidden() *ListRegistryProviderTypesForbidden
 /*
 ListRegistryProviderTypesForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListRegistryProviderTypesForbidden struct {
 
@@ -271,7 +271,7 @@ func NewListRegistryProviderTypesInternalServerError() *ListRegistryProviderType
 /*
 ListRegistryProviderTypesInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListRegistryProviderTypesInternalServerError struct {
 

@@ -115,9 +115,15 @@ func NewGetCurrentUserPermissionsUnauthorized() *GetCurrentUserPermissionsUnauth
 /*
 GetCurrentUserPermissionsUnauthorized describes a response with status code 401, with default header values.
 
-User need to log in first.
+Unauthorized. Authentication is required to access this resource.
 */
 type GetCurrentUserPermissionsUnauthorized struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this get current user permissions unauthorized response has a 2xx status code
@@ -146,14 +152,32 @@ func (o *GetCurrentUserPermissionsUnauthorized) IsCode(code int) bool {
 }
 
 func (o *GetCurrentUserPermissionsUnauthorized) Error() string {
-	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsUnauthorized ", 401)
+	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsUnauthorized  %+v", 401, o.Payload)
 }
 
 func (o *GetCurrentUserPermissionsUnauthorized) String() string {
-	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsUnauthorized ", 401)
+	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *GetCurrentUserPermissionsUnauthorized) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *GetCurrentUserPermissionsUnauthorized) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }
@@ -166,9 +190,15 @@ func NewGetCurrentUserPermissionsInternalServerError() *GetCurrentUserPermission
 /*
 GetCurrentUserPermissionsInternalServerError describes a response with status code 500, with default header values.
 
-Internal errors.
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetCurrentUserPermissionsInternalServerError struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this get current user permissions internal server error response has a 2xx status code
@@ -197,14 +227,32 @@ func (o *GetCurrentUserPermissionsInternalServerError) IsCode(code int) bool {
 }
 
 func (o *GetCurrentUserPermissionsInternalServerError) Error() string {
-	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsInternalServerError ", 500)
+	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *GetCurrentUserPermissionsInternalServerError) String() string {
-	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsInternalServerError ", 500)
+	return fmt.Sprintf("[GET /users/current/permissions][%d] getCurrentUserPermissionsInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *GetCurrentUserPermissionsInternalServerError) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *GetCurrentUserPermissionsInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }

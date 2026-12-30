@@ -140,7 +140,7 @@ func NewDeleteProjectMetadataBadRequest() *DeleteProjectMetadataBadRequest {
 /*
 DeleteProjectMetadataBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type DeleteProjectMetadataBadRequest struct {
 
@@ -215,7 +215,7 @@ func NewDeleteProjectMetadataUnauthorized() *DeleteProjectMetadataUnauthorized {
 /*
 DeleteProjectMetadataUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteProjectMetadataUnauthorized struct {
 
@@ -290,7 +290,7 @@ func NewDeleteProjectMetadataForbidden() *DeleteProjectMetadataForbidden {
 /*
 DeleteProjectMetadataForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type DeleteProjectMetadataForbidden struct {
 
@@ -365,7 +365,7 @@ func NewDeleteProjectMetadataNotFound() *DeleteProjectMetadataNotFound {
 /*
 DeleteProjectMetadataNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type DeleteProjectMetadataNotFound struct {
 
@@ -440,7 +440,7 @@ func NewDeleteProjectMetadataConflict() *DeleteProjectMetadataConflict {
 /*
 DeleteProjectMetadataConflict describes a response with status code 409, with default header values.
 
-Conflict
+Conflict. The resource already exists or the current state prevents the operation.
 */
 type DeleteProjectMetadataConflict struct {
 
@@ -515,7 +515,7 @@ func NewDeleteProjectMetadataInternalServerError() *DeleteProjectMetadataInterna
 /*
 DeleteProjectMetadataInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteProjectMetadataInternalServerError struct {
 

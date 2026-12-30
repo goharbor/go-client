@@ -13,6 +13,7 @@ import (
 )
 
 // Error a model for all the error response coming from harbor
+// Example: {"code":"NOT_FOUND","message":"artifact library/hello-world:latest not found"}
 //
 // swagger:model Error
 type Error struct {

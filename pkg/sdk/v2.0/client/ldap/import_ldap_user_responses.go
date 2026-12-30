@@ -123,7 +123,7 @@ func NewImportLdapUserBadRequest() *ImportLdapUserBadRequest {
 /*
 ImportLdapUserBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ImportLdapUserBadRequest struct {
 
@@ -198,7 +198,7 @@ func NewImportLdapUserUnauthorized() *ImportLdapUserUnauthorized {
 /*
 ImportLdapUserUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ImportLdapUserUnauthorized struct {
 
@@ -273,7 +273,7 @@ func NewImportLdapUserForbidden() *ImportLdapUserForbidden {
 /*
 ImportLdapUserForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ImportLdapUserForbidden struct {
 
@@ -409,7 +409,7 @@ func NewImportLdapUserInternalServerError() *ImportLdapUserInternalServerError {
 /*
 ImportLdapUserInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ImportLdapUserInternalServerError struct {
 

@@ -223,9 +223,15 @@ func NewGetInternalconfigInternalServerError() *GetInternalconfigInternalServerE
 /*
 GetInternalconfigInternalServerError describes a response with status code 500, with default header values.
 
-Unexpected internal errors.
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetInternalconfigInternalServerError struct {
+
+	/* The ID of the corresponding request for the response
+	 */
+	XRequestID string
+
+	Payload *models.Errors
 }
 
 // IsSuccess returns true when this get internalconfig internal server error response has a 2xx status code
@@ -254,14 +260,32 @@ func (o *GetInternalconfigInternalServerError) IsCode(code int) bool {
 }
 
 func (o *GetInternalconfigInternalServerError) Error() string {
-	return fmt.Sprintf("[GET /internalconfig][%d] getInternalconfigInternalServerError ", 500)
+	return fmt.Sprintf("[GET /internalconfig][%d] getInternalconfigInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *GetInternalconfigInternalServerError) String() string {
-	return fmt.Sprintf("[GET /internalconfig][%d] getInternalconfigInternalServerError ", 500)
+	return fmt.Sprintf("[GET /internalconfig][%d] getInternalconfigInternalServerError  %+v", 500, o.Payload)
+}
+
+func (o *GetInternalconfigInternalServerError) GetPayload() *models.Errors {
+	return o.Payload
 }
 
 func (o *GetInternalconfigInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-Request-Id
+	hdrXRequestID := response.GetHeader("X-Request-Id")
+
+	if hdrXRequestID != "" {
+		o.XRequestID = hdrXRequestID
+	}
+
+	o.Payload = new(models.Errors)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
 
 	return nil
 }

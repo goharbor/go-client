@@ -111,7 +111,7 @@ func NewSearchInternalServerError() *SearchInternalServerError {
 /*
 SearchInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type SearchInternalServerError struct {
 

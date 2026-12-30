@@ -150,7 +150,7 @@ func NewGetLogExtsBadRequest() *GetLogExtsBadRequest {
 /*
 GetLogExtsBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetLogExtsBadRequest struct {
 
@@ -225,7 +225,7 @@ func NewGetLogExtsUnauthorized() *GetLogExtsUnauthorized {
 /*
 GetLogExtsUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetLogExtsUnauthorized struct {
 
@@ -300,7 +300,7 @@ func NewGetLogExtsInternalServerError() *GetLogExtsInternalServerError {
 /*
 GetLogExtsInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetLogExtsInternalServerError struct {
 

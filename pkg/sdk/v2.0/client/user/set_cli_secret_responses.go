@@ -180,7 +180,7 @@ func NewSetCliSecretUnauthorized() *SetCliSecretUnauthorized {
 /*
 SetCliSecretUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type SetCliSecretUnauthorized struct {
 
@@ -255,7 +255,7 @@ func NewSetCliSecretForbidden() *SetCliSecretForbidden {
 /*
 SetCliSecretForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type SetCliSecretForbidden struct {
 
@@ -330,7 +330,7 @@ func NewSetCliSecretNotFound() *SetCliSecretNotFound {
 /*
 SetCliSecretNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type SetCliSecretNotFound struct {
 
@@ -456,7 +456,7 @@ func NewSetCliSecretInternalServerError() *SetCliSecretInternalServerError {
 /*
 SetCliSecretInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type SetCliSecretInternalServerError struct {
 

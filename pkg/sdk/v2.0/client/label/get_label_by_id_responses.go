@@ -123,7 +123,7 @@ func NewGetLabelByIDUnauthorized() *GetLabelByIDUnauthorized {
 /*
 GetLabelByIDUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetLabelByIDUnauthorized struct {
 
@@ -198,7 +198,7 @@ func NewGetLabelByIDNotFound() *GetLabelByIDNotFound {
 /*
 GetLabelByIDNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetLabelByIDNotFound struct {
 
@@ -273,7 +273,7 @@ func NewGetLabelByIDInternalServerError() *GetLabelByIDInternalServerError {
 /*
 GetLabelByIDInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetLabelByIDInternalServerError struct {
 

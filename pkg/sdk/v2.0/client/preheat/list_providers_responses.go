@@ -133,7 +133,7 @@ func NewListProvidersBadRequest() *ListProvidersBadRequest {
 /*
 ListProvidersBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type ListProvidersBadRequest struct {
 
@@ -208,7 +208,7 @@ func NewListProvidersUnauthorized() *ListProvidersUnauthorized {
 /*
 ListProvidersUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListProvidersUnauthorized struct {
 
@@ -283,7 +283,7 @@ func NewListProvidersForbidden() *ListProvidersForbidden {
 /*
 ListProvidersForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListProvidersForbidden struct {
 
@@ -358,7 +358,7 @@ func NewListProvidersNotFound() *ListProvidersNotFound {
 /*
 ListProvidersNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type ListProvidersNotFound struct {
 
@@ -433,7 +433,7 @@ func NewListProvidersInternalServerError() *ListProvidersInternalServerError {
 /*
 ListProvidersInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListProvidersInternalServerError struct {
 

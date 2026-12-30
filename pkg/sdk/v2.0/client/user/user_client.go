@@ -29,16 +29,24 @@ type API interface {
 	*/
 	DeleteUser(ctx context.Context, params *DeleteUserParams) (*DeleteUserOK, error)
 	/*
-	   GetCurrentUserInfo gets current user info*/
+	   GetCurrentUserInfo gets current user info
+
+	   Get the profile of the currently authenticated user. Returns 412 if the caller is authenticated via a non-local context such as a robot account.*/
 	GetCurrentUserInfo(ctx context.Context, params *GetCurrentUserInfoParams) (*GetCurrentUserInfoOK, error)
 	/*
-	   GetCurrentUserPermissions gets current user permissions*/
+	   GetCurrentUserPermissions gets current user permissions
+
+	   Get the RBAC permission list for the currently authenticated user, optionally filtered by scope.*/
 	GetCurrentUserPermissions(ctx context.Context, params *GetCurrentUserPermissionsParams) (*GetCurrentUserPermissionsOK, error)
 	/*
-	   GetUser gets a user s profile*/
+	   GetUser gets a user s profile
+
+	   Get profile information for the specified user. System admins can access any user; regular users can only access their own profile.*/
 	GetUser(ctx context.Context, params *GetUserParams) (*GetUserOK, error)
 	/*
-	   ListUsers lists users*/
+	   ListUsers lists users
+
+	   List users registered in Harbor. Requires system admin privileges.*/
 	ListUsers(ctx context.Context, params *ListUsersParams) (*ListUsersOK, error)
 	/*
 	   SearchUsers searches users by username
@@ -52,7 +60,9 @@ type API interface {
 	   This endpoint let user generate a new CLI secret for himself.  This API only works when auth mode is set to 'OIDC'. Once this API returns with successful status, the old secret will be invalid, as there will be only one CLI secret for a user.*/
 	SetCliSecret(ctx context.Context, params *SetCliSecretParams) (*SetCliSecretOK, error)
 	/*
-	   SetUserSysAdmin updates a registered user to change to be an administrator of harbor*/
+	   SetUserSysAdmin updates a registered user to change to be an administrator of harbor
+
+	   Promote or demote a registered user to/from Harbor system administrator. Requires system admin privileges.*/
 	SetUserSysAdmin(ctx context.Context, params *SetUserSysAdminParams) (*SetUserSysAdminOK, error)
 	/*
 	   UpdateUserPassword changes the password on a user that already exists
@@ -61,7 +71,9 @@ type API interface {
 	*/
 	UpdateUserPassword(ctx context.Context, params *UpdateUserPasswordParams) (*UpdateUserPasswordOK, error)
 	/*
-	   UpdateUserProfile updates user s profile*/
+	   UpdateUserProfile updates user s profile
+
+	   Update profile fields (email, realname, comment) of a user. Regular users can only update their own profile.*/
 	UpdateUserProfile(ctx context.Context, params *UpdateUserProfileParams) (*UpdateUserProfileOK, error)
 }
 
@@ -139,6 +151,8 @@ func (a *Client) DeleteUser(ctx context.Context, params *DeleteUserParams) (*Del
 
 /*
 GetCurrentUserInfo gets current user info
+
+Get the profile of the currently authenticated user. Returns 412 if the caller is authenticated via a non-local context such as a robot account.
 */
 func (a *Client) GetCurrentUserInfo(ctx context.Context, params *GetCurrentUserInfoParams) (*GetCurrentUserInfoOK, error) {
 
@@ -164,6 +178,8 @@ func (a *Client) GetCurrentUserInfo(ctx context.Context, params *GetCurrentUserI
 
 /*
 GetCurrentUserPermissions gets current user permissions
+
+Get the RBAC permission list for the currently authenticated user, optionally filtered by scope.
 */
 func (a *Client) GetCurrentUserPermissions(ctx context.Context, params *GetCurrentUserPermissionsParams) (*GetCurrentUserPermissionsOK, error) {
 
@@ -189,6 +205,8 @@ func (a *Client) GetCurrentUserPermissions(ctx context.Context, params *GetCurre
 
 /*
 GetUser gets a user s profile
+
+Get profile information for the specified user. System admins can access any user; regular users can only access their own profile.
 */
 func (a *Client) GetUser(ctx context.Context, params *GetUserParams) (*GetUserOK, error) {
 
@@ -214,6 +232,8 @@ func (a *Client) GetUser(ctx context.Context, params *GetUserParams) (*GetUserOK
 
 /*
 ListUsers lists users
+
+List users registered in Harbor. Requires system admin privileges.
 */
 func (a *Client) ListUsers(ctx context.Context, params *ListUsersParams) (*ListUsersOK, error) {
 
@@ -293,6 +313,8 @@ func (a *Client) SetCliSecret(ctx context.Context, params *SetCliSecretParams) (
 
 /*
 SetUserSysAdmin updates a registered user to change to be an administrator of harbor
+
+Promote or demote a registered user to/from Harbor system administrator. Requires system admin privileges.
 */
 func (a *Client) SetUserSysAdmin(ctx context.Context, params *SetUserSysAdminParams) (*SetUserSysAdminOK, error) {
 
@@ -345,6 +367,8 @@ func (a *Client) UpdateUserPassword(ctx context.Context, params *UpdateUserPassw
 
 /*
 UpdateUserProfile updates user s profile
+
+Update profile fields (email, realname, comment) of a user. Regular users can only update their own profile.
 */
 func (a *Client) UpdateUserProfile(ctx context.Context, params *UpdateUserProfileParams) (*UpdateUserProfileOK, error) {
 

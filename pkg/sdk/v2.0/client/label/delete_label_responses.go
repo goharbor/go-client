@@ -128,7 +128,7 @@ func NewDeleteLabelBadRequest() *DeleteLabelBadRequest {
 /*
 DeleteLabelBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type DeleteLabelBadRequest struct {
 
@@ -203,7 +203,7 @@ func NewDeleteLabelUnauthorized() *DeleteLabelUnauthorized {
 /*
 DeleteLabelUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type DeleteLabelUnauthorized struct {
 
@@ -278,7 +278,7 @@ func NewDeleteLabelNotFound() *DeleteLabelNotFound {
 /*
 DeleteLabelNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type DeleteLabelNotFound struct {
 
@@ -353,7 +353,7 @@ func NewDeleteLabelInternalServerError() *DeleteLabelInternalServerError {
 /*
 DeleteLabelInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type DeleteLabelInternalServerError struct {
 

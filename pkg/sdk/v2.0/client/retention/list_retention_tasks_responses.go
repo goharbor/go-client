@@ -150,7 +150,7 @@ func NewListRetentionTasksUnauthorized() *ListRetentionTasksUnauthorized {
 /*
 ListRetentionTasksUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type ListRetentionTasksUnauthorized struct {
 
@@ -225,7 +225,7 @@ func NewListRetentionTasksForbidden() *ListRetentionTasksForbidden {
 /*
 ListRetentionTasksForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type ListRetentionTasksForbidden struct {
 
@@ -300,7 +300,7 @@ func NewListRetentionTasksInternalServerError() *ListRetentionTasksInternalServe
 /*
 ListRetentionTasksInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type ListRetentionTasksInternalServerError struct {
 

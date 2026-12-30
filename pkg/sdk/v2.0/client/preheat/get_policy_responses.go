@@ -135,7 +135,7 @@ func NewGetPolicyBadRequest() *GetPolicyBadRequest {
 /*
 GetPolicyBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type GetPolicyBadRequest struct {
 
@@ -210,7 +210,7 @@ func NewGetPolicyUnauthorized() *GetPolicyUnauthorized {
 /*
 GetPolicyUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type GetPolicyUnauthorized struct {
 
@@ -285,7 +285,7 @@ func NewGetPolicyForbidden() *GetPolicyForbidden {
 /*
 GetPolicyForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type GetPolicyForbidden struct {
 
@@ -360,7 +360,7 @@ func NewGetPolicyNotFound() *GetPolicyNotFound {
 /*
 GetPolicyNotFound describes a response with status code 404, with default header values.
 
-Not found
+Not found. The requested resource does not exist.
 */
 type GetPolicyNotFound struct {
 
@@ -435,7 +435,7 @@ func NewGetPolicyInternalServerError() *GetPolicyInternalServerError {
 /*
 GetPolicyInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type GetPolicyInternalServerError struct {
 

@@ -139,7 +139,7 @@ func NewCreatePurgeScheduleBadRequest() *CreatePurgeScheduleBadRequest {
 /*
 CreatePurgeScheduleBadRequest describes a response with status code 400, with default header values.
 
-Bad request
+Bad request. The request body or query parameters are invalid. Inspect the `errors` array in the response body for details.
 */
 type CreatePurgeScheduleBadRequest struct {
 
@@ -214,7 +214,7 @@ func NewCreatePurgeScheduleUnauthorized() *CreatePurgeScheduleUnauthorized {
 /*
 CreatePurgeScheduleUnauthorized describes a response with status code 401, with default header values.
 
-Unauthorized
+Unauthorized. Authentication is required to access this resource.
 */
 type CreatePurgeScheduleUnauthorized struct {
 
@@ -289,7 +289,7 @@ func NewCreatePurgeScheduleForbidden() *CreatePurgeScheduleForbidden {
 /*
 CreatePurgeScheduleForbidden describes a response with status code 403, with default header values.
 
-Forbidden
+Forbidden. The caller does not have sufficient permission to perform the requested operation.
 */
 type CreatePurgeScheduleForbidden struct {
 
@@ -364,7 +364,7 @@ func NewCreatePurgeScheduleInternalServerError() *CreatePurgeScheduleInternalSer
 /*
 CreatePurgeScheduleInternalServerError describes a response with status code 500, with default header values.
 
-Internal server error
+Internal server error. Inspect the `errors` array in the response body for details.
 */
 type CreatePurgeScheduleInternalServerError struct {
 
